@@ -1,0 +1,285 @@
+{
+  "$defs": {
+    "Area": {
+      "enum": [
+        "entry",
+        "living_room",
+        "dining",
+        "kitchen",
+        "bedroom",
+        "bathroom",
+        "office",
+        "laundry",
+        "closet",
+        "balcony",
+        "stairs",
+        "garage",
+        "exterior",
+        "hallway",
+        "unknown"
+      ],
+      "title": "Area",
+      "type": "string"
+    },
+    "Chapter": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "areaType": {
+          "$ref": "#/$defs/Area"
+        },
+        "areaInstanceId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Areainstanceid"
+        },
+        "label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f<>]+$",
+          "title": "Label",
+          "type": "string"
+        },
+        "startMs": {
+          "maximum": 300000,
+          "minimum": 0,
+          "title": "Startms",
+          "type": "integer"
+        },
+        "endMs": {
+          "maximum": 300000,
+          "minimum": 0,
+          "title": "Endms",
+          "type": "integer"
+        },
+        "evidenceScore": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Evidencescore",
+          "type": "number"
+        },
+        "source": {
+          "default": "machine",
+          "enum": [
+            "machine",
+            "human",
+            "capture"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "areaType",
+        "label",
+        "startMs",
+        "endMs",
+        "evidenceScore"
+      ],
+      "title": "Chapter",
+      "type": "object"
+    },
+    "Interval": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "areaType": {
+          "$ref": "#/$defs/Area"
+        },
+        "areaInstanceId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Areainstanceid"
+        },
+        "suggestedArea": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Area"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "observationStatus": {
+          "default": "stable",
+          "enum": [
+            "stable",
+            "short",
+            "transition"
+          ],
+          "title": "Observationstatus",
+          "type": "string"
+        },
+        "identityStatus": {
+          "default": "uncertain",
+          "enum": [
+            "likely_same",
+            "likely_new",
+            "uncertain"
+          ],
+          "title": "Identitystatus",
+          "type": "string"
+        },
+        "startMs": {
+          "maximum": 300000,
+          "minimum": 0,
+          "title": "Startms",
+          "type": "integer"
+        },
+        "endMs": {
+          "maximum": 300000,
+          "minimum": 0,
+          "title": "Endms",
+          "type": "integer"
+        },
+        "evidenceScore": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Evidencescore",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "areaType",
+        "startMs",
+        "endMs",
+        "evidenceScore"
+      ],
+      "title": "Interval",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1,
+      "default": 1,
+      "title": "Schemaversion",
+      "type": "integer"
+    },
+    "engineVersion": {
+      "const": "0.2.0",
+      "default": "0.2.0",
+      "title": "Engineversion",
+      "type": "string"
+    },
+    "inputId": {
+      "title": "Inputid",
+      "type": "string"
+    },
+    "outputRevision": {
+      "title": "Outputrevision",
+      "type": "string"
+    },
+    "checksum": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Checksum",
+      "type": "string"
+    },
+    "configHash": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Confighash",
+      "type": "string"
+    },
+    "durationMs": {
+      "maximum": 300000,
+      "minimum": 0,
+      "title": "Durationms",
+      "type": "integer"
+    },
+    "intervals": {
+      "items": {
+        "$ref": "#/$defs/Interval"
+      },
+      "maxItems": 1200,
+      "title": "Intervals",
+      "type": "array"
+    },
+    "chapters": {
+      "items": {
+        "$ref": "#/$defs/Chapter"
+      },
+      "maxItems": 100,
+      "title": "Chapters",
+      "type": "array"
+    },
+    "analyzedFrames": {
+      "maximum": 1200,
+      "minimum": 0,
+      "title": "Analyzedframes",
+      "type": "integer"
+    },
+    "executionMetrics": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "maxProperties": 20,
+      "title": "Executionmetrics",
+      "type": "object"
+    },
+    "refinementLimited": {
+      "default": false,
+      "title": "Refinementlimited",
+      "type": "boolean"
+    },
+    "elapsedSeconds": {
+      "minimum": 0,
+      "title": "Elapsedseconds",
+      "type": "number"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "inputId",
+    "outputRevision",
+    "checksum",
+    "configHash",
+    "durationMs",
+    "intervals",
+    "chapters",
+    "analyzedFrames",
+    "elapsedSeconds"
+  ],
+  "title": "AnalysisResult",
+  "type": "object"
+}

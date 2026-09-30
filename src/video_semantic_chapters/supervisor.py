@@ -1,0 +1,77 @@
+"""One resident inference subprocess, forcibly stoppable during model load or inference."""
+from __future__ import annotations
+import multiprocessing
+import os
+import time
+from pathlib import Path
+from .contracts import AnalysisRequest, AnalysisResult, Recipe
+from .media import AnalysisError
+
+
+def _serve(connection, recipe_data, device):
+    from .models import EvidenceAdapter
+    from .engine import analyze
+    recipe = Recipe.model_validate(recipe_data)
+    try:
+        model = EvidenceAdapter(recipe, device)
+        connection.send({'ready': True})
+        while True:
+            payload = connection.recv()
+            if payload is None: return
+            request = AnalysisRequest.model_validate(payload['request'])
+            if request.recipe.identity != recipe.identity: raise AnalysisError('worker_recipe_mismatch')
+            # Keep every frame/work file inside the parent's exact attempt workspace.
+            import tempfile
+            tempfile.tempdir = str(Path(payload['path']).parent)
+            result = analyze(Path(payload['path']), request, model)
+            connection.send({'result': result.model_dump(mode='json')})
+    except EOFError:
+        return
+    except Exception as error:
+        connection.send({'error': str(error) if isinstance(error, AnalysisError) else 'inference_failed'})
+    finally:
+        connection.close()
+
+
+class InferenceProcess:
+    def __init__(self, recipe: Recipe, device='cpu', target=_serve):
+        self.identity = recipe.identity
+        context = multiprocessing.get_context('spawn')
+        self.connection, child = context.Pipe()
+        self.process = context.Process(target=target, args=(child, recipe.model_dump(mode='json'), device), daemon=False)
+        self.process.start()
+        child.close()
+        self.ready = False
+
+    def receive(self, cancel, deadline):
+        while not self.connection.poll(.1):
+            if cancel.is_set() or time.monotonic() >= deadline:
+                self.close()
+                raise AnalysisError('inference_cancelled_or_timeout')
+            if not self.process.is_alive(): raise AnalysisError('inference_process_exited')
+        result = self.connection.recv()
+        if 'error' in result: raise AnalysisError(result['error'])
+        return result
+
+    def warm(self, cancel, deadline):
+        if not self.ready:
+            self.receive(cancel, deadline)
+            self.ready = True
+
+    def analyze(self, path, request, cancel, deadline):
+        self.warm(cancel, deadline)
+        self.connection.send({'path': str(path), 'request': request.model_dump(mode='json')})
+        return AnalysisResult.model_validate(self.receive(cancel, deadline)['result'])
+
+    def close(self):
+        import psutil
+        if self.process.is_alive():
+            try:
+                descendants = psutil.Process(self.process.pid).children(recursive=True)
+                for child in descendants:
+                    try: child.kill()
+                    except psutil.NoSuchProcess: pass
+            except (psutil.Error, OSError): pass
+            self.process.kill()
+        self.process.join(timeout=5)
+        self.connection.close()

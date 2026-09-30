@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "inputId": "replace-with-your-video-id",
+  "outputRevision": "replace-with-your-playback-revision",
+  "checksum": "REPLACE_WITH_INPUT_SHA256",
+  "durationMs": 30000,
+  "recipe": {"version": "residential-v1", "models": []}
+}

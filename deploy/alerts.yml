@@ -1,0 +1,17 @@
+groups:
+  - name: semantic-chapters
+    rules:
+      - alert: ChapterQueueAge
+        expr: semantic_chapters_oldestQueueSeconds > 1800
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "Chapter queue approaching the one-hour target"}
+      - alert: ChapterUnresolvedExecution
+        expr: semantic_chapters_unresolvedExecutions > 0
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "Reconcile provider execution identity before clearing its reservation"}
+      - alert: ChapterBudgetExhaustion
+        expr: semantic_chapters_spent_usd + semantic_chapters_reserved_usd >= semantic_chapters_limit_usd - 2
+        labels: {severity: warning}
+        annotations: {summary: "Qualification submissions approaching their reserved budget"}

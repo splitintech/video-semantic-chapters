@@ -1,0 +1,9 @@
+{
+  "profile": "cpu",
+  "baseImage": "python@sha256:4b4c524dc3dce996864e030c7bd9c6b0e517597189fee48f48e05b499442444b",
+  "debianSnapshot": "20260929T000000Z",
+  "ffmpegVersion": "7:5.1.9-0+deb12u1",
+  "recipePath": "examples/siglip2.recipe.json",
+  "dependencyLockSha256": "884558c06d76c75fe3f522f11742c746942a065c279d12c276b5dfaeb6f31e78",
+  "engineHash": "bb32442b8aeafdb176add44d20bcf6bc9b08df62edd16502f72889ac2c9505d9"
+}

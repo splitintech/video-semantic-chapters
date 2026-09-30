@@ -1,0 +1,10 @@
+{
+  "engineVersion": "0.1.0",
+  "configHash": "95eb0232285913546283f13f1c68a28f504155c25188894f15e42e25896a5624",
+  "device": "cpu",
+  "syntheticFrame": true,
+  "qualityQualified": false,
+  "scoresCount": 15,
+  "embeddingDimensions": 768,
+  "elapsedSeconds": 20.60836954205297
+}
