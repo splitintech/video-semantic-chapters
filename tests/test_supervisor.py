@@ -23,3 +23,42 @@ def test_blocked_inference_startup_has_hard_deadline():
     with pytest.raises(AnalysisError,match='cancelled_or_timeout'):
         resident.warm(threading.Event(),time.monotonic()+.2)
     assert not resident.process.is_alive()
+
+
+def idle_worker(connection, recipe, device):
+    connection.send({'ready': True})
+    if connection.recv() is None:
+        connection.close()
+
+
+def test_idle_shutdown_is_graceful_and_repeatable():
+    resident = InferenceProcess(Recipe(), target=idle_worker)
+    resident.warm(threading.Event(), time.monotonic()+10)
+    resident.close(); resident.close()
+    assert resident.process.exitcode == 0
+    assert not resident.ready
+
+
+def test_blocked_worker_shutdown_is_bounded_and_repeatable():
+    resident = InferenceProcess(Recipe(), target=blocked_loader)
+    started = time.monotonic()
+    resident.close(); resident.close()
+    assert time.monotonic()-started < 6
+    assert not resident.process.is_alive()
+
+
+def uncooperative_worker(connection, recipe, device):
+    import signal
+    signal.signal(signal.SIGTERM, signal.SIG_IGN)
+    connection.send({'ready': True})
+    time.sleep(60)
+
+
+def test_worker_ignoring_termination_is_force_killed():
+    resident = InferenceProcess(Recipe(), target=uncooperative_worker)
+    resident.warm(threading.Event(), time.monotonic()+10)
+    started = time.monotonic()
+    resident.close()
+    assert time.monotonic()-started < 6
+    assert not resident.process.is_alive()
+    assert resident.process.exitcode != 0

@@ -76,3 +76,21 @@ The authenticated health method loads the pinned model before returning engine/c
 Modal's image ID is not an OCI registry digest. A remotely built Modal image does not replace the separately required portable registry-image/Daytona qualification. Modal also ignores Dockerfile USER: do not claim this runtime executes as the Dockerfile's chapter user.
 
 Run `CHAPTER_MODAL_IMAGE_ID=<Modal image ID> modal run scripts/modal-smoke.py --output smoke.json` for a six-second project-owned synthetic inference test. This checks decoding and real model execution, not residential labeling accuracy. It creates a temporary Modal app and does not access the SplitIn database.
+
+
+## Scheduled Modal dispatcher (2026-09-30)
+
+Deploy `modal deploy --strategy recreate deploy/modal_dispatcher.py`. The dispatcher uses the existing pinned Modal engine image, runs once per minute, and does not load inference models. Keep `max_containers=1` and recreate deployments to avoid overlapping SQLite writers. The dedicated `video-semantic-chapters-dispatch-state` Volume persists receipt acknowledgements; the adapter closes SQLite before committing each change. Never delete this volume while executions or unacknowledged receipts exist.
+
+Create the `video-semantic-chapters-dispatcher` secret with CHAPTER_CONTROL_URL, CHAPTER_CONTROL_ORIGIN, CHAPTER_DISPATCH_TOKEN, CHAPTER_MODAL_APP and CHAPTER_PRIVATE_PILOT=true. Keep the dispatch token identical to the trusted control service, never in source or inference attempts. For SplitIn, use its direct HTTPS Railway BFF origin for server-to-server requests; Cloudflare challenges on the custom domain reject Modal traffic. Configure the inference secret and BFF CHAPTER_CONTROL_ORIGIN to the same origin.
+
+The control service must report scopeEnforced=true. In private-pilot mode the dispatcher refuses broad admission or automatic-publication policies. Persist the exact approved output-revision allowlist before enabling a recipe. An empty allowlist intentionally admits nothing, including reconciliation. The SplitIn integration migration is 20260930160000_listing_chapter_dispatch_scope.sql.
+
+Verify `modal.Function.from_name('video-semantic-chapters-dispatcher-0-2-0', 'dispatch').remote()` and scheduled logs. Idle success proves control connectivity, not inference, dataset qualification or billing reconciliation. To stop scheduling, remove the schedule and redeploy, retaining the receipt volume and database state.
+
+
+### Inference lifecycle cleanup
+
+The Modal worker registers an exit hook to close every resident inference process. Startup registers each process before warming it so failed initialization also cleans up. Shutdown requests an idle exit, allows one second, then terminates for one second and force-kills with a two-second join deadline. Repeated cleanup is safe. Cleanup errors remain visible rather than reporting a successful shutdown.
+
+Release verification must include health success followed by container scale-down and `chapter_worker_shutdown_complete` in logs, with no runner shutdown timeout. A health result alone does not test cleanup. Changes to the supervisor require regenerating the engine hash in `deploy/modal-release.json` and using that new attestation for future admission policies.

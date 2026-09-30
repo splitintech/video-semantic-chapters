@@ -19,7 +19,7 @@ def fake_modal(captured):
         def cls(self, **kwargs): return lambda cls: cls
     return SimpleNamespace(App=App, is_local=lambda: True, Image=SimpleNamespace(from_dockerfile=build, debian_slim=lambda: object()),
         Secret=SimpleNamespace(from_name=lambda name: name),
-        enter=lambda: (lambda fn: fn), method=lambda: (lambda fn: fn))
+        enter=lambda: (lambda fn: fn), exit=lambda: (lambda fn: fn), method=lambda: (lambda fn: fn))
 
 
 def test_remote_build_resolves_pinned_dockerfile(monkeypatch):
@@ -59,3 +59,33 @@ def test_container_import_does_not_read_local_build_files(tmp_path, monkeypatch)
     monkeypatch.setitem(sys.modules, 'modal', fake)
     runpy.run_path(str(module))
     assert not captured
+
+
+def test_shutdown_closes_all_models_and_is_repeatable(monkeypatch):
+    fake = fake_modal({}); fake.is_local = lambda: False
+    monkeypatch.setitem(sys.modules, 'modal', fake)
+    worker = runpy.run_path(str(ROOT/'deploy/modal_app.py'))['ChapterWorker']()
+    closed = []
+    worker.models = {'a': SimpleNamespace(close=lambda: closed.append('a')),
+                     'b': SimpleNamespace(close=lambda: closed.append('b'))}
+    worker.shutdown(); worker.shutdown()
+    assert closed == ['a', 'b']
+
+
+def test_failed_warmup_closes_partial_model(monkeypatch, tmp_path):
+    from video_semantic_chapters import supervisor, attestation
+    fake = fake_modal({}); fake.is_local = lambda: False
+    monkeypatch.setitem(sys.modules, 'modal', fake)
+    monkeypatch.setattr(attestation, 'verify_release', lambda: None)
+    recipe = tmp_path/'recipe.json'; recipe.write_text('{}')
+    monkeypatch.setenv('CHAPTER_RECIPE_PATH', str(recipe))
+    closed = []
+    class Resident:
+        def __init__(self, *args): pass
+        def warm(self, *args): raise RuntimeError('load failed')
+        def close(self): closed.append(True)
+    monkeypatch.setattr(supervisor, 'InferenceProcess', Resident)
+    worker = runpy.run_path(str(ROOT/'deploy/modal_app.py'))['ChapterWorker']()
+    with pytest.raises(RuntimeError, match='load failed'): worker.initialize()
+    assert closed == [True]
+    assert worker.models == {}

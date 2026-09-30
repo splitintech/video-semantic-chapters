@@ -48,6 +48,7 @@ else:
 class ChapterWorker:
     @modal.enter()
     def initialize(self):
+        self.models = {}
         import threading, time
         from video_semantic_chapters.attestation import verify_release
         verify_release()
@@ -56,8 +57,25 @@ class ChapterWorker:
         from video_semantic_chapters.supervisor import InferenceProcess
         recipe = Recipe.model_validate_json(Path(os.environ["CHAPTER_RECIPE_PATH"]).read_text())
         resident = InferenceProcess(recipe, os.getenv("CHAPTER_DEVICE", "cpu"))
-        resident.warm(threading.Event(), time.monotonic()+540)
-        self.models = {recipe.identity: resident}
+        self.models[recipe.identity] = resident
+        try:
+            resident.warm(threading.Event(), time.monotonic()+540)
+        except BaseException:
+            self.shutdown()
+            raise
+
+    @modal.exit()
+    def shutdown(self):
+        errors = []
+        for resident in list(getattr(self, 'models', {}).values()):
+            try:
+                resident.close()
+            except Exception as error:
+                errors.append(type(error).__name__)
+        if errors:
+            raise RuntimeError('inference_cleanup_failed: ' + ','.join(errors))
+        self.models = {}
+        print('chapter_worker_shutdown_complete', flush=True)
 
     @modal.method()
     def run(self, attempt: dict):

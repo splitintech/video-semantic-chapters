@@ -39,9 +39,15 @@ class InferenceProcess:
         context = multiprocessing.get_context('spawn')
         self.connection, child = context.Pipe()
         self.process = context.Process(target=target, args=(child, recipe.model_dump(mode='json'), device), daemon=False)
-        self.process.start()
-        child.close()
         self.ready = False
+        self._closed = False
+        try:
+            self.process.start()
+        except BaseException:
+            self.connection.close()
+            raise
+        finally:
+            child.close()
 
     def receive(self, cancel, deadline):
         while not self.connection.poll(.1):
@@ -64,14 +70,38 @@ class InferenceProcess:
         return AnalysisResult.model_validate(self.receive(cancel, deadline)['result'])
 
     def close(self):
+        """Bound shutdown; cooperate when idle, then terminate a stuck worker."""
         import psutil
-        if self.process.is_alive():
-            try:
-                descendants = psutil.Process(self.process.pid).children(recursive=True)
-                for child in descendants:
-                    try: child.kill()
-                    except psutil.NoSuchProcess: pass
-            except (psutil.Error, OSError): pass
-            self.process.kill()
-        self.process.join(timeout=5)
-        self.connection.close()
+        if self._closed:
+            return
+        self.ready = False
+        descendants = []
+        try:
+            if self.process.is_alive():
+                try:
+                    descendants = psutil.Process(self.process.pid).children(recursive=True)
+                except (psutil.Error, OSError):
+                    pass
+                try:
+                    self.connection.send(None)
+                except (BrokenPipeError, EOFError, OSError):
+                    pass
+                self.process.join(timeout=1)
+                if self.process.is_alive():
+                    self.process.terminate()
+                    self.process.join(timeout=1)
+                if self.process.is_alive():
+                    self.process.kill()
+                    self.process.join(timeout=2)
+            else:
+                self.process.join(timeout=0)
+            for child in descendants:
+                try:
+                    child.kill()
+                except (psutil.NoSuchProcess, psutil.AccessDenied):
+                    pass
+            if self.process.is_alive():
+                raise AnalysisError('inference_shutdown_timeout')
+            self._closed = True
+        finally:
+            self.connection.close()
