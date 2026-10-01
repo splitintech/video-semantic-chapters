@@ -1,0 +1,36 @@
+# SplitIn repository
+scripts/listing-video/test-database.mjs
+scripts/semantic-chapters/DECODER_REPAIR.md
+scripts/semantic-chapters/DECODER_REPAIR_FILES.txt
+scripts/semantic-chapters/ENGINEERING_COMPLETION.md
+scripts/semantic-chapters/FILES.txt
+scripts/semantic-chapters/evidence/decoder-repair-cost-2026-10-01.json
+scripts/semantic-chapters/evidence/decoder-repair-pilot-2026-10-01.json
+scripts/semantic-chapters/generate-types.mjs
+scripts/semantic-chapters/operator.py
+scripts/semantic-chapters/pilot-cost-report.py
+scripts/semantic-chapters/test-cleanup-races.mjs
+scripts/semantic-chapters/test_pilot_cost_report.py
+services/bff/bff_service/generated/semantic_chapter_contracts.py
+services/bff/bff_service/routes/listing_chapters.py
+services/bff/tests/test_listing_chapters.py
+src/integrations/supabase/listingChapters.generated.ts
+src/integrations/supabase/listingVideoPipeline.generated.ts
+supabase/migrations/20261001140000_listing_chapter_decoder_diagnostics.sql
+supabase/migrations/20261001150000_listing_chapter_failure_metrics.sql
+supabase/migrations/20261001160000_listing_chapter_engine_rollout.sql
+supabase/tests/listing_chapter_cleanup_race_setup.sql
+supabase/tests/listing_chapter_decoder_diagnostics.sql
+
+# Separate video-semantic-chapters repository
+CHANGELOG.md
+deploy/modal-release.json
+scripts/decoder-diagnostic.py
+src/video_semantic_chapters/artifacts.py
+src/video_semantic_chapters/contracts.py
+src/video_semantic_chapters/engine.py
+src/video_semantic_chapters/media.py
+src/video_semantic_chapters/runtime.py
+src/video_semantic_chapters/supervisor.py
+tests/test_decoder_diagnostics.py
+tests/test_supervisor.py

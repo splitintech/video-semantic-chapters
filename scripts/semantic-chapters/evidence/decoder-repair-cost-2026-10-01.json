@@ -1,0 +1,443 @@
+{
+  "capturedAt": "2026-10-01T16:23:46.317828+00:00",
+  "budget": {
+    "id": true,
+    "limit_usd": 50,
+    "spent_usd": 0,
+    "reserved_usd": 10,
+    "concurrency_limit": 4,
+    "attempt_reservation_usd": 2
+  },
+  "attempts": [
+    {
+      "attemptId": "0d0f244d-c3ae-4c38-bdfc-4908455a35ba",
+      "jobId": "a0b4086a-92e5-468c-8d3f-37528d78a6e1",
+      "succeeded": true,
+      "processingSeconds": 514.442595,
+      "modelStartupSeconds": 23.739812502,
+      "processingEstimateUsd": 0.036182462515,
+      "startupEstimateUsd": 0.001669700145974,
+      "reservedUsd": 2,
+      "reconciledUsd": null
+    },
+    {
+      "attemptId": "e8d528d9-99a0-441c-ac3d-7212452fc8be",
+      "jobId": "72c6532a-1846-4818-a3d4-eca0c6388795",
+      "succeeded": false,
+      "processingSeconds": 102.155178,
+      "modelStartupSeconds": null,
+      "processingEstimateUsd": 0.007184914186,
+      "startupEstimateUsd": null,
+      "reservedUsd": 2,
+      "reconciledUsd": null
+    },
+    {
+      "attemptId": "62b73222-0078-4642-a614-3d04ed4ff319",
+      "jobId": "a0b4086a-92e5-468c-8d3f-37528d78a6e1",
+      "succeeded": false,
+      "processingSeconds": 119.022067,
+      "modelStartupSeconds": null,
+      "processingEstimateUsd": 0.008371218712333333,
+      "startupEstimateUsd": null,
+      "reservedUsd": 2,
+      "reconciledUsd": null
+    },
+    {
+      "attemptId": "fea4d119-458a-4031-9547-2ab0195efb2b",
+      "jobId": "72c6532a-1846-4818-a3d4-eca0c6388795",
+      "succeeded": true,
+      "processingSeconds": 399.26423,
+      "modelStartupSeconds": 13.797540441,
+      "processingEstimateUsd": 0.028081584176666667,
+      "startupEstimateUsd": 0.000970427011017,
+      "reservedUsd": 2,
+      "reconciledUsd": null
+    }
+  ],
+  "rateBasis": {
+    "cpuCores": 4,
+    "memoryGiB": 8,
+    "cpuCoreHourUsd": "0.04730",
+    "memoryGiBHourUsd": "0.00800",
+    "requestedResourceUsdPerSecond": 7.033333333333334e-05,
+    "note": "Requested-resource estimates exclude unmeasured initialization/idle/build/dispatcher time. Provider bills max(request, usage); these are not metered charges."
+  },
+  "providerReportedToDateUsd": {
+    "worker_all_calls_including_startup": 0.14121611,
+    "dispatcher_shared_overhead": 0.25852784,
+    "diagnostic_executions": 0.01783191
+  },
+  "providerRows": [
+    {
+      "object_id": "ap-eTbsXaNqU589rAltwqAfbS",
+      "description": "video-semantic-chapters-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T13:00:00",
+      "resource": "CPU",
+      "cost": "0.02253331"
+    },
+    {
+      "object_id": "ap-eTbsXaNqU589rAltwqAfbS",
+      "description": "video-semantic-chapters-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T13:00:00",
+      "resource": "Memory",
+      "cost": "0.00756186"
+    },
+    {
+      "object_id": "ap-eTbsXaNqU589rAltwqAfbS",
+      "description": "video-semantic-chapters-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T15:00:00",
+      "resource": "CPU",
+      "cost": "0.04137088"
+    },
+    {
+      "object_id": "ap-eTbsXaNqU589rAltwqAfbS",
+      "description": "video-semantic-chapters-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T15:00:00",
+      "resource": "Memory",
+      "cost": "0.01066682"
+    },
+    {
+      "object_id": "ap-eTbsXaNqU589rAltwqAfbS",
+      "description": "video-semantic-chapters-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T16:00:00",
+      "resource": "CPU",
+      "cost": "0.04414992"
+    },
+    {
+      "object_id": "ap-eTbsXaNqU589rAltwqAfbS",
+      "description": "video-semantic-chapters-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T16:00:00",
+      "resource": "Memory",
+      "cost": "0.01493332"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T00:00:00",
+      "resource": "CPU",
+      "cost": "0.01182500"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T00:00:00",
+      "resource": "Memory",
+      "cost": "0.00400000"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T01:00:00",
+      "resource": "CPU",
+      "cost": "0.01182500"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T01:00:00",
+      "resource": "Memory",
+      "cost": "0.00400000"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T02:00:00",
+      "resource": "CPU",
+      "cost": "0.01182500"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T02:00:00",
+      "resource": "Memory",
+      "cost": "0.00400000"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T03:00:00",
+      "resource": "CPU",
+      "cost": "0.01182500"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T03:00:00",
+      "resource": "Memory",
+      "cost": "0.00400000"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T04:00:00",
+      "resource": "CPU",
+      "cost": "0.01182500"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T04:00:00",
+      "resource": "Memory",
+      "cost": "0.00400000"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T05:00:00",
+      "resource": "CPU",
+      "cost": "0.01182500"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T05:00:00",
+      "resource": "Memory",
+      "cost": "0.00400000"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T06:00:00",
+      "resource": "CPU",
+      "cost": "0.01182500"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T06:00:00",
+      "resource": "Memory",
+      "cost": "0.00400000"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T07:00:00",
+      "resource": "CPU",
+      "cost": "0.01182500"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T07:00:00",
+      "resource": "Memory",
+      "cost": "0.00400000"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T08:00:00",
+      "resource": "CPU",
+      "cost": "0.01182500"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T08:00:00",
+      "resource": "Memory",
+      "cost": "0.00400000"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T09:00:00",
+      "resource": "CPU",
+      "cost": "0.01182500"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T09:00:00",
+      "resource": "Memory",
+      "cost": "0.00400000"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T10:00:00",
+      "resource": "CPU",
+      "cost": "0.01182500"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T10:00:00",
+      "resource": "Memory",
+      "cost": "0.00400000"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T11:00:00",
+      "resource": "CPU",
+      "cost": "0.01160825"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T11:00:00",
+      "resource": "Memory",
+      "cost": "0.00392668"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T12:00:00",
+      "resource": "CPU",
+      "cost": "0.01182500"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T12:00:00",
+      "resource": "Memory",
+      "cost": "0.00400000"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T13:00:00",
+      "resource": "CPU",
+      "cost": "0.01168707"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T13:00:00",
+      "resource": "Memory",
+      "cost": "0.00395334"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T14:00:00",
+      "resource": "CPU",
+      "cost": "0.01182500"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T14:00:00",
+      "resource": "Memory",
+      "cost": "0.00400000"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T15:00:00",
+      "resource": "CPU",
+      "cost": "0.01182500"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T15:00:00",
+      "resource": "Memory",
+      "cost": "0.00400000"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T16:00:00",
+      "resource": "CPU",
+      "cost": "0.00433583"
+    },
+    {
+      "object_id": "ap-qTARYpj5C6YLVS5ofESeTw",
+      "description": "video-semantic-chapters-dispatcher-0-2-0",
+      "environment": "main",
+      "interval_start": "2026-10-01T16:00:00",
+      "resource": "Memory",
+      "cost": "0.00146667"
+    },
+    {
+      "object_id": "ap-8Pn88XDD11RhDCDONf50Jl",
+      "description": "chapter-decoder-reproduction",
+      "environment": "main",
+      "interval_start": "2026-10-01T14:00:00",
+      "resource": "CPU",
+      "cost": "0.00280444"
+    },
+    {
+      "object_id": "ap-8Pn88XDD11RhDCDONf50Jl",
+      "description": "chapter-decoder-reproduction",
+      "environment": "main",
+      "interval_start": "2026-10-01T14:00:00",
+      "resource": "Memory",
+      "cost": "0.00092444"
+    },
+    {
+      "object_id": "ap-LLOyreOshChLXZLvBcxhbn",
+      "description": "chapter-full-decoder-reproduction",
+      "environment": "main",
+      "interval_start": "2026-10-01T14:00:00",
+      "resource": "CPU",
+      "cost": "0.00798906"
+    },
+    {
+      "object_id": "ap-LLOyreOshChLXZLvBcxhbn",
+      "description": "chapter-full-decoder-reproduction",
+      "environment": "main",
+      "interval_start": "2026-10-01T14:00:00",
+      "resource": "Memory",
+      "cost": "0.00268525"
+    },
+    {
+      "object_id": "ap-rLEjvNZMZnnOB5JQkKlQPg",
+      "description": "chapter-decoder-reproduction",
+      "environment": "main",
+      "interval_start": "2026-10-01T15:00:00",
+      "resource": "CPU",
+      "cost": "0.00257538"
+    },
+    {
+      "object_id": "ap-rLEjvNZMZnnOB5JQkKlQPg",
+      "description": "chapter-decoder-reproduction",
+      "environment": "main",
+      "interval_start": "2026-10-01T15:00:00",
+      "resource": "Memory",
+      "cost": "0.00085334"
+    }
+  ],
+  "billingReconciled": false,
+  "allocation": "No per-call allocation recorded. Provider hourly app/resource buckets may still change; all internal reservations remain until reconciliation.",
+  "fiveMinuteQualification": "Not established by these two approximately 90-second videos."
+}

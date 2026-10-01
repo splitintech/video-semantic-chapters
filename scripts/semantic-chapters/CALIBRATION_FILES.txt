@@ -1,0 +1,29 @@
+# video-semantic-chapters repository
+src/video_semantic_chapters/contracts.py
+src/video_semantic_chapters/temporal.py
+src/video_semantic_chapters/calibration.py
+src/video_semantic_chapters/engine.py
+src/video_semantic_chapters/cli.py
+tests/test_calibration.py
+tests/test_engine.py
+docs/CALIBRATION.md
+examples/calibration-dataset.json
+examples/calibration-dataset.schema.json
+README.md
+CHANGELOG.md
+deploy/modal-release.json
+
+# SplitIn repository
+scripts/semantic-chapters/calibrate-pilot.py
+scripts/semantic-chapters/test_calibrate_pilot.py
+scripts/semantic-chapters/CALIBRATION_IMPLEMENTATION.md
+scripts/semantic-chapters/CALIBRATION_FILES.txt
+services/bff/bff_service/generated/semantic_chapter_contracts.py
+services/bff/tests/test_listing_chapters.py
+scripts/semantic-chapters/calibration/baseline-metrics.json
+scripts/semantic-chapters/calibration/candidate.recipe.json
+scripts/semantic-chapters/calibration/development-property-crosscheck.json
+scripts/semantic-chapters/calibration/held-out-status.json
+scripts/semantic-chapters/calibration/pilot-calibration-report.json
+scripts/semantic-chapters/calibration/private-suggestions.json
+scripts/semantic-chapters/calibration/strict-support-report.json

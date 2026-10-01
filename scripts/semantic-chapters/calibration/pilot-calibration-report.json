@@ -1,0 +1,1687 @@
+{
+  "schemaVersion": 1,
+  "developmentHash": "8aead255506f28d063cd6fb0df871aa71c79f0925590d09b44f94144a92ed825",
+  "developmentProperties": [
+    "listing-01-property",
+    "listing-02-property"
+  ],
+  "developmentChecksums": [
+    "554c1325967a43c02c8c2dc10be803a41a7af83168fb1d5b93f0529ee931277d",
+    "7c5a2383039e4a7cc41092f484669b989b9a17ef2ba0270e11b3ba512956408e"
+  ],
+  "sourceEngineHash": "25436d2976519b47983f33c3690f89214b412091ec147d8b8dcfb1d83f2a8e27",
+  "evidenceRecipeHash": "2b18e6d16ab1f582fd2969ca2f22f6f882008dd424b657abf298f7fdb5b13f37",
+  "settings": {
+    "target_precision": 0.95,
+    "minimum_accepted": 3,
+    "minimum_properties": 1,
+    "smoothing_windows_ms": [
+      0,
+      800,
+      1600
+    ]
+  },
+  "selected": {
+    "recipe": {
+      "engine_version": "0.2.0",
+      "version": "residential-v1",
+      "models": [
+        {
+          "kind": "siglip2",
+          "repository": "google/siglip2-base-patch16-224",
+          "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+          "files": {
+            "config.json": "fe8b5fe6d5734360678fd71c11c21e1ea3364bd8598d34295d9206335973ffd7",
+            "model.safetensors": "612923381c76ec5a9bed335d1c48827e3f2e506ac31b044b63b2031fadee6a0b",
+            "preprocessor_config.json": "9b36b57ebaf20f09bf4c22100ccc21877ea6bfe5aead0c00c59f8af8ccefacfc",
+            "special_tokens_map.json": "baec30ea10906f16adb8c18af7a34023002c1746542612b8b41c9f09e1351351",
+            "tokenizer.json": "cb9140fae3ac5122c972d37adf83e1248471a38147ad76f8215c8872c6fd8322",
+            "tokenizer.model": "61a7b147390c64585d6c3543dd6fc636906c9af3865a5548f27f31aee1d4c8e2",
+            "tokenizer_config.json": "14afe629fe4959b9e0d51e1852b8d9f7ad074f90a1a7125a4fcdd17f06e78fc8"
+          }
+        }
+      ],
+      "coarse_step_ms": 1000,
+      "fine_step_ms": 200,
+      "refinement_radius_ms": 3000,
+      "max_frames": 1200,
+      "persistence_ms": 2000,
+      "minimum_visit_ms": 3000,
+      "score_threshold": 0.55,
+      "margin": 0.1,
+      "object_weight": 0.15,
+      "decision": {
+        "version": "calibrated-v1",
+        "areas": {
+          "entry": {
+            "enabled": false,
+            "score_threshold": 1.0,
+            "margin": 1.0
+          },
+          "living_room": {
+            "enabled": true,
+            "score_threshold": 0.018481146544218063,
+            "margin": 0.009411359205842018
+          },
+          "dining": {
+            "enabled": false,
+            "score_threshold": 1.0,
+            "margin": 1.0
+          },
+          "kitchen": {
+            "enabled": true,
+            "score_threshold": 0.011629413813352585,
+            "margin": 0.00988283904734999
+          },
+          "bedroom": {
+            "enabled": true,
+            "score_threshold": 0.0055274032056331635,
+            "margin": 0.00443199765868485
+          },
+          "bathroom": {
+            "enabled": true,
+            "score_threshold": 0.008295245468616486,
+            "margin": 0.0062896572053432465
+          },
+          "office": {
+            "enabled": false,
+            "score_threshold": 1.0,
+            "margin": 1.0
+          },
+          "laundry": {
+            "enabled": true,
+            "score_threshold": 0.03262370824813843,
+            "margin": 0.01873322855681181
+          },
+          "closet": {
+            "enabled": false,
+            "score_threshold": 1.0,
+            "margin": 1.0
+          },
+          "balcony": {
+            "enabled": false,
+            "score_threshold": 1.0,
+            "margin": 1.0
+          },
+          "stairs": {
+            "enabled": false,
+            "score_threshold": 1.0,
+            "margin": 1.0
+          },
+          "garage": {
+            "enabled": false,
+            "score_threshold": 1.0,
+            "margin": 1.0
+          },
+          "exterior": {
+            "enabled": false,
+            "score_threshold": 1.0,
+            "margin": 1.0
+          },
+          "hallway": {
+            "enabled": true,
+            "score_threshold": 0.1539531797170639,
+            "margin": 0.11988145112991333
+          }
+        },
+        "smoothing_ms": 0,
+        "max_gap_ms": 1200,
+        "minimum_support": 0.6,
+        "development_hash": "8aead255506f28d063cd6fb0df871aa71c79f0925590d09b44f94144a92ed825"
+      }
+    },
+    "configHash": "0a9698495fc852916026ee6c88f6cc7a5a866fc072c93ede524f8b4f0865d370",
+    "metrics": {
+      "counts": {
+        "reviewed": 90,
+        "clear": 58,
+        "humanReviewed": 0,
+        "accepted": 39,
+        "correct": 39,
+        "abstained": 19,
+        "ambiguousOrTransition": 32
+      },
+      "properties": 2,
+      "precision": 1.0,
+      "sampleCoverage": 0.6724137931034483,
+      "confusion": {
+        "entry->unknown": 3,
+        "kitchen->kitchen": 5,
+        "closet->unknown": 6,
+        "kitchen->unknown": 1,
+        "living_room->living_room": 4,
+        "living_room->unknown": 3,
+        "hallway->hallway": 6,
+        "laundry->laundry": 3,
+        "bedroom->bedroom": 10,
+        "bedroom->unknown": 3,
+        "bathroom->bathroom": 11,
+        "hallway->unknown": 3
+      },
+      "categories": {
+        "entry": {
+          "samples": 3,
+          "correct": 0,
+          "abstained": 3
+        },
+        "kitchen": {
+          "samples": 6,
+          "correct": 5,
+          "abstained": 1
+        },
+        "closet": {
+          "samples": 6,
+          "correct": 0,
+          "abstained": 6
+        },
+        "living_room": {
+          "samples": 7,
+          "correct": 4,
+          "abstained": 3
+        },
+        "hallway": {
+          "samples": 9,
+          "correct": 6,
+          "abstained": 3
+        },
+        "laundry": {
+          "samples": 3,
+          "correct": 3,
+          "abstained": 0
+        },
+        "bedroom": {
+          "samples": 13,
+          "correct": 10,
+          "abstained": 3
+        },
+        "bathroom": {
+          "samples": 11,
+          "correct": 11,
+          "abstained": 0
+        }
+      },
+      "errors": [
+        {
+          "videoId": "listing-01",
+          "atMs": 1000,
+          "expected": "entry",
+          "predicted": "unknown",
+          "missing": false
+        },
+        {
+          "videoId": "listing-01",
+          "atMs": 3000,
+          "expected": "entry",
+          "predicted": "unknown",
+          "missing": false
+        },
+        {
+          "videoId": "listing-01",
+          "atMs": 5000,
+          "expected": "entry",
+          "predicted": "unknown",
+          "missing": false
+        },
+        {
+          "videoId": "listing-01",
+          "atMs": 13000,
+          "expected": "closet",
+          "predicted": "unknown",
+          "missing": false
+        },
+        {
+          "videoId": "listing-01",
+          "atMs": 17000,
+          "expected": "kitchen",
+          "predicted": "unknown",
+          "missing": false
+        },
+        {
+          "videoId": "listing-01",
+          "atMs": 29000,
+          "expected": "living_room",
+          "predicted": "unknown",
+          "missing": false
+        },
+        {
+          "videoId": "listing-01",
+          "atMs": 37000,
+          "expected": "living_room",
+          "predicted": "unknown",
+          "missing": false
+        },
+        {
+          "videoId": "listing-01",
+          "atMs": 39000,
+          "expected": "living_room",
+          "predicted": "unknown",
+          "missing": false
+        },
+        {
+          "videoId": "listing-01",
+          "atMs": 75000,
+          "expected": "bedroom",
+          "predicted": "unknown",
+          "missing": false
+        },
+        {
+          "videoId": "listing-02",
+          "atMs": 7000,
+          "expected": "closet",
+          "predicted": "unknown",
+          "missing": false
+        },
+        {
+          "videoId": "listing-02",
+          "atMs": 9000,
+          "expected": "closet",
+          "predicted": "unknown",
+          "missing": false
+        },
+        {
+          "videoId": "listing-02",
+          "atMs": 41000,
+          "expected": "hallway",
+          "predicted": "unknown",
+          "missing": false
+        },
+        {
+          "videoId": "listing-02",
+          "atMs": 55000,
+          "expected": "closet",
+          "predicted": "unknown",
+          "missing": false
+        },
+        {
+          "videoId": "listing-02",
+          "atMs": 57000,
+          "expected": "closet",
+          "predicted": "unknown",
+          "missing": false
+        },
+        {
+          "videoId": "listing-02",
+          "atMs": 59000,
+          "expected": "closet",
+          "predicted": "unknown",
+          "missing": false
+        },
+        {
+          "videoId": "listing-02",
+          "atMs": 61000,
+          "expected": "hallway",
+          "predicted": "unknown",
+          "missing": false
+        },
+        {
+          "videoId": "listing-02",
+          "atMs": 73000,
+          "expected": "bedroom",
+          "predicted": "unknown",
+          "missing": false
+        },
+        {
+          "videoId": "listing-02",
+          "atMs": 77000,
+          "expected": "bedroom",
+          "predicted": "unknown",
+          "missing": false
+        },
+        {
+          "videoId": "listing-02",
+          "atMs": 87000,
+          "expected": "hallway",
+          "predicted": "unknown",
+          "missing": false
+        }
+      ]
+    },
+    "categorySupport": {
+      "entry": {
+        "positiveSamples": 3,
+        "accepted": 0,
+        "supportingProperties": 0,
+        "status": "insufficient_or_conflicting_evidence"
+      },
+      "living_room": {
+        "positiveSamples": 7,
+        "accepted": 4,
+        "supportingProperties": 1,
+        "status": "development_candidate"
+      },
+      "dining": {
+        "positiveSamples": 0,
+        "accepted": 0,
+        "supportingProperties": 0,
+        "status": "insufficient_or_conflicting_evidence"
+      },
+      "kitchen": {
+        "positiveSamples": 6,
+        "accepted": 5,
+        "supportingProperties": 2,
+        "status": "development_candidate"
+      },
+      "bedroom": {
+        "positiveSamples": 13,
+        "accepted": 10,
+        "supportingProperties": 2,
+        "status": "development_candidate"
+      },
+      "bathroom": {
+        "positiveSamples": 11,
+        "accepted": 11,
+        "supportingProperties": 2,
+        "status": "development_candidate"
+      },
+      "office": {
+        "positiveSamples": 0,
+        "accepted": 0,
+        "supportingProperties": 0,
+        "status": "insufficient_or_conflicting_evidence"
+      },
+      "laundry": {
+        "positiveSamples": 3,
+        "accepted": 3,
+        "supportingProperties": 2,
+        "status": "development_candidate"
+      },
+      "closet": {
+        "positiveSamples": 6,
+        "accepted": 0,
+        "supportingProperties": 0,
+        "status": "insufficient_or_conflicting_evidence"
+      },
+      "balcony": {
+        "positiveSamples": 0,
+        "accepted": 0,
+        "supportingProperties": 0,
+        "status": "insufficient_or_conflicting_evidence"
+      },
+      "stairs": {
+        "positiveSamples": 0,
+        "accepted": 0,
+        "supportingProperties": 0,
+        "status": "insufficient_or_conflicting_evidence"
+      },
+      "garage": {
+        "positiveSamples": 0,
+        "accepted": 0,
+        "supportingProperties": 0,
+        "status": "insufficient_or_conflicting_evidence"
+      },
+      "exterior": {
+        "positiveSamples": 0,
+        "accepted": 0,
+        "supportingProperties": 0,
+        "status": "insufficient_or_conflicting_evidence"
+      },
+      "hallway": {
+        "positiveSamples": 9,
+        "accepted": 6,
+        "supportingProperties": 2,
+        "status": "development_candidate"
+      }
+    }
+  },
+  "candidates": [
+    {
+      "recipe": {
+        "engine_version": "0.2.0",
+        "version": "residential-v1",
+        "models": [
+          {
+            "kind": "siglip2",
+            "repository": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "files": {
+              "config.json": "fe8b5fe6d5734360678fd71c11c21e1ea3364bd8598d34295d9206335973ffd7",
+              "model.safetensors": "612923381c76ec5a9bed335d1c48827e3f2e506ac31b044b63b2031fadee6a0b",
+              "preprocessor_config.json": "9b36b57ebaf20f09bf4c22100ccc21877ea6bfe5aead0c00c59f8af8ccefacfc",
+              "special_tokens_map.json": "baec30ea10906f16adb8c18af7a34023002c1746542612b8b41c9f09e1351351",
+              "tokenizer.json": "cb9140fae3ac5122c972d37adf83e1248471a38147ad76f8215c8872c6fd8322",
+              "tokenizer.model": "61a7b147390c64585d6c3543dd6fc636906c9af3865a5548f27f31aee1d4c8e2",
+              "tokenizer_config.json": "14afe629fe4959b9e0d51e1852b8d9f7ad074f90a1a7125a4fcdd17f06e78fc8"
+            }
+          }
+        ],
+        "coarse_step_ms": 1000,
+        "fine_step_ms": 200,
+        "refinement_radius_ms": 3000,
+        "max_frames": 1200,
+        "persistence_ms": 2000,
+        "minimum_visit_ms": 3000,
+        "score_threshold": 0.55,
+        "margin": 0.1,
+        "object_weight": 0.15,
+        "decision": {
+          "version": "calibrated-v1",
+          "areas": {
+            "entry": {
+              "enabled": false,
+              "score_threshold": 1.0,
+              "margin": 1.0
+            },
+            "living_room": {
+              "enabled": true,
+              "score_threshold": 0.018481146544218063,
+              "margin": 0.009411359205842018
+            },
+            "dining": {
+              "enabled": false,
+              "score_threshold": 1.0,
+              "margin": 1.0
+            },
+            "kitchen": {
+              "enabled": true,
+              "score_threshold": 0.011629413813352585,
+              "margin": 0.00988283904734999
+            },
+            "bedroom": {
+              "enabled": true,
+              "score_threshold": 0.0055274032056331635,
+              "margin": 0.00443199765868485
+            },
+            "bathroom": {
+              "enabled": true,
+              "score_threshold": 0.008295245468616486,
+              "margin": 0.0062896572053432465
+            },
+            "office": {
+              "enabled": false,
+              "score_threshold": 1.0,
+              "margin": 1.0
+            },
+            "laundry": {
+              "enabled": true,
+              "score_threshold": 0.03262370824813843,
+              "margin": 0.01873322855681181
+            },
+            "closet": {
+              "enabled": false,
+              "score_threshold": 1.0,
+              "margin": 1.0
+            },
+            "balcony": {
+              "enabled": false,
+              "score_threshold": 1.0,
+              "margin": 1.0
+            },
+            "stairs": {
+              "enabled": false,
+              "score_threshold": 1.0,
+              "margin": 1.0
+            },
+            "garage": {
+              "enabled": false,
+              "score_threshold": 1.0,
+              "margin": 1.0
+            },
+            "exterior": {
+              "enabled": false,
+              "score_threshold": 1.0,
+              "margin": 1.0
+            },
+            "hallway": {
+              "enabled": true,
+              "score_threshold": 0.1539531797170639,
+              "margin": 0.11988145112991333
+            }
+          },
+          "smoothing_ms": 0,
+          "max_gap_ms": 1200,
+          "minimum_support": 0.6,
+          "development_hash": "8aead255506f28d063cd6fb0df871aa71c79f0925590d09b44f94144a92ed825"
+        }
+      },
+      "configHash": "0a9698495fc852916026ee6c88f6cc7a5a866fc072c93ede524f8b4f0865d370",
+      "metrics": {
+        "counts": {
+          "reviewed": 90,
+          "clear": 58,
+          "humanReviewed": 0,
+          "accepted": 39,
+          "correct": 39,
+          "abstained": 19,
+          "ambiguousOrTransition": 32
+        },
+        "properties": 2,
+        "precision": 1.0,
+        "sampleCoverage": 0.6724137931034483,
+        "confusion": {
+          "entry->unknown": 3,
+          "kitchen->kitchen": 5,
+          "closet->unknown": 6,
+          "kitchen->unknown": 1,
+          "living_room->living_room": 4,
+          "living_room->unknown": 3,
+          "hallway->hallway": 6,
+          "laundry->laundry": 3,
+          "bedroom->bedroom": 10,
+          "bedroom->unknown": 3,
+          "bathroom->bathroom": 11,
+          "hallway->unknown": 3
+        },
+        "categories": {
+          "entry": {
+            "samples": 3,
+            "correct": 0,
+            "abstained": 3
+          },
+          "kitchen": {
+            "samples": 6,
+            "correct": 5,
+            "abstained": 1
+          },
+          "closet": {
+            "samples": 6,
+            "correct": 0,
+            "abstained": 6
+          },
+          "living_room": {
+            "samples": 7,
+            "correct": 4,
+            "abstained": 3
+          },
+          "hallway": {
+            "samples": 9,
+            "correct": 6,
+            "abstained": 3
+          },
+          "laundry": {
+            "samples": 3,
+            "correct": 3,
+            "abstained": 0
+          },
+          "bedroom": {
+            "samples": 13,
+            "correct": 10,
+            "abstained": 3
+          },
+          "bathroom": {
+            "samples": 11,
+            "correct": 11,
+            "abstained": 0
+          }
+        },
+        "errors": [
+          {
+            "videoId": "listing-01",
+            "atMs": 1000,
+            "expected": "entry",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 3000,
+            "expected": "entry",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 5000,
+            "expected": "entry",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 13000,
+            "expected": "closet",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 17000,
+            "expected": "kitchen",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 29000,
+            "expected": "living_room",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 37000,
+            "expected": "living_room",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 39000,
+            "expected": "living_room",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 75000,
+            "expected": "bedroom",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 7000,
+            "expected": "closet",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 9000,
+            "expected": "closet",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 41000,
+            "expected": "hallway",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 55000,
+            "expected": "closet",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 57000,
+            "expected": "closet",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 59000,
+            "expected": "closet",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 61000,
+            "expected": "hallway",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 73000,
+            "expected": "bedroom",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 77000,
+            "expected": "bedroom",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 87000,
+            "expected": "hallway",
+            "predicted": "unknown",
+            "missing": false
+          }
+        ]
+      },
+      "categorySupport": {
+        "entry": {
+          "positiveSamples": 3,
+          "accepted": 0,
+          "supportingProperties": 0,
+          "status": "insufficient_or_conflicting_evidence"
+        },
+        "living_room": {
+          "positiveSamples": 7,
+          "accepted": 4,
+          "supportingProperties": 1,
+          "status": "development_candidate"
+        },
+        "dining": {
+          "positiveSamples": 0,
+          "accepted": 0,
+          "supportingProperties": 0,
+          "status": "insufficient_or_conflicting_evidence"
+        },
+        "kitchen": {
+          "positiveSamples": 6,
+          "accepted": 5,
+          "supportingProperties": 2,
+          "status": "development_candidate"
+        },
+        "bedroom": {
+          "positiveSamples": 13,
+          "accepted": 10,
+          "supportingProperties": 2,
+          "status": "development_candidate"
+        },
+        "bathroom": {
+          "positiveSamples": 11,
+          "accepted": 11,
+          "supportingProperties": 2,
+          "status": "development_candidate"
+        },
+        "office": {
+          "positiveSamples": 0,
+          "accepted": 0,
+          "supportingProperties": 0,
+          "status": "insufficient_or_conflicting_evidence"
+        },
+        "laundry": {
+          "positiveSamples": 3,
+          "accepted": 3,
+          "supportingProperties": 2,
+          "status": "development_candidate"
+        },
+        "closet": {
+          "positiveSamples": 6,
+          "accepted": 0,
+          "supportingProperties": 0,
+          "status": "insufficient_or_conflicting_evidence"
+        },
+        "balcony": {
+          "positiveSamples": 0,
+          "accepted": 0,
+          "supportingProperties": 0,
+          "status": "insufficient_or_conflicting_evidence"
+        },
+        "stairs": {
+          "positiveSamples": 0,
+          "accepted": 0,
+          "supportingProperties": 0,
+          "status": "insufficient_or_conflicting_evidence"
+        },
+        "garage": {
+          "positiveSamples": 0,
+          "accepted": 0,
+          "supportingProperties": 0,
+          "status": "insufficient_or_conflicting_evidence"
+        },
+        "exterior": {
+          "positiveSamples": 0,
+          "accepted": 0,
+          "supportingProperties": 0,
+          "status": "insufficient_or_conflicting_evidence"
+        },
+        "hallway": {
+          "positiveSamples": 9,
+          "accepted": 6,
+          "supportingProperties": 2,
+          "status": "development_candidate"
+        }
+      }
+    },
+    {
+      "recipe": {
+        "engine_version": "0.2.0",
+        "version": "residential-v1",
+        "models": [
+          {
+            "kind": "siglip2",
+            "repository": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "files": {
+              "config.json": "fe8b5fe6d5734360678fd71c11c21e1ea3364bd8598d34295d9206335973ffd7",
+              "model.safetensors": "612923381c76ec5a9bed335d1c48827e3f2e506ac31b044b63b2031fadee6a0b",
+              "preprocessor_config.json": "9b36b57ebaf20f09bf4c22100ccc21877ea6bfe5aead0c00c59f8af8ccefacfc",
+              "special_tokens_map.json": "baec30ea10906f16adb8c18af7a34023002c1746542612b8b41c9f09e1351351",
+              "tokenizer.json": "cb9140fae3ac5122c972d37adf83e1248471a38147ad76f8215c8872c6fd8322",
+              "tokenizer.model": "61a7b147390c64585d6c3543dd6fc636906c9af3865a5548f27f31aee1d4c8e2",
+              "tokenizer_config.json": "14afe629fe4959b9e0d51e1852b8d9f7ad074f90a1a7125a4fcdd17f06e78fc8"
+            }
+          }
+        ],
+        "coarse_step_ms": 1000,
+        "fine_step_ms": 200,
+        "refinement_radius_ms": 3000,
+        "max_frames": 1200,
+        "persistence_ms": 2000,
+        "minimum_visit_ms": 3000,
+        "score_threshold": 0.55,
+        "margin": 0.1,
+        "object_weight": 0.15,
+        "decision": {
+          "version": "calibrated-v1",
+          "areas": {
+            "entry": {
+              "enabled": false,
+              "score_threshold": 1.0,
+              "margin": 1.0
+            },
+            "living_room": {
+              "enabled": true,
+              "score_threshold": 0.02434847189579159,
+              "margin": 0.009411359205842018
+            },
+            "dining": {
+              "enabled": false,
+              "score_threshold": 1.0,
+              "margin": 1.0
+            },
+            "kitchen": {
+              "enabled": true,
+              "score_threshold": 0.013364223996177316,
+              "margin": 0.011915679278899916
+            },
+            "bedroom": {
+              "enabled": true,
+              "score_threshold": 0.005962727940641344,
+              "margin": 0.0031242059922078624
+            },
+            "bathroom": {
+              "enabled": true,
+              "score_threshold": 0.011511194054037333,
+              "margin": 0.01084200768309529
+            },
+            "office": {
+              "enabled": false,
+              "score_threshold": 1.0,
+              "margin": 1.0
+            },
+            "laundry": {
+              "enabled": false,
+              "score_threshold": 1.0,
+              "margin": 1.0
+            },
+            "closet": {
+              "enabled": false,
+              "score_threshold": 1.0,
+              "margin": 1.0
+            },
+            "balcony": {
+              "enabled": false,
+              "score_threshold": 1.0,
+              "margin": 1.0
+            },
+            "stairs": {
+              "enabled": false,
+              "score_threshold": 1.0,
+              "margin": 1.0
+            },
+            "garage": {
+              "enabled": false,
+              "score_threshold": 1.0,
+              "margin": 1.0
+            },
+            "exterior": {
+              "enabled": false,
+              "score_threshold": 1.0,
+              "margin": 1.0
+            },
+            "hallway": {
+              "enabled": true,
+              "score_threshold": 0.12214169278740883,
+              "margin": 0.11036269040778279
+            }
+          },
+          "smoothing_ms": 800,
+          "max_gap_ms": 1200,
+          "minimum_support": 0.6,
+          "development_hash": "8aead255506f28d063cd6fb0df871aa71c79f0925590d09b44f94144a92ed825"
+        }
+      },
+      "configHash": "d04e378ea4f37390f06204c3237e6a6edb0365fdd799c78bbcd37da73e758b22",
+      "metrics": {
+        "counts": {
+          "reviewed": 90,
+          "clear": 58,
+          "humanReviewed": 0,
+          "accepted": 36,
+          "correct": 36,
+          "abstained": 22,
+          "ambiguousOrTransition": 32
+        },
+        "properties": 2,
+        "precision": 1.0,
+        "sampleCoverage": 0.6206896551724138,
+        "confusion": {
+          "entry->unknown": 3,
+          "kitchen->kitchen": 5,
+          "closet->unknown": 6,
+          "kitchen->unknown": 1,
+          "living_room->living_room": 4,
+          "living_room->unknown": 3,
+          "hallway->hallway": 6,
+          "laundry->unknown": 3,
+          "bedroom->bedroom": 10,
+          "bedroom->unknown": 3,
+          "bathroom->bathroom": 11,
+          "hallway->unknown": 3
+        },
+        "categories": {
+          "entry": {
+            "samples": 3,
+            "correct": 0,
+            "abstained": 3
+          },
+          "kitchen": {
+            "samples": 6,
+            "correct": 5,
+            "abstained": 1
+          },
+          "closet": {
+            "samples": 6,
+            "correct": 0,
+            "abstained": 6
+          },
+          "living_room": {
+            "samples": 7,
+            "correct": 4,
+            "abstained": 3
+          },
+          "hallway": {
+            "samples": 9,
+            "correct": 6,
+            "abstained": 3
+          },
+          "laundry": {
+            "samples": 3,
+            "correct": 0,
+            "abstained": 3
+          },
+          "bedroom": {
+            "samples": 13,
+            "correct": 10,
+            "abstained": 3
+          },
+          "bathroom": {
+            "samples": 11,
+            "correct": 11,
+            "abstained": 0
+          }
+        },
+        "errors": [
+          {
+            "videoId": "listing-01",
+            "atMs": 1000,
+            "expected": "entry",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 3000,
+            "expected": "entry",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 5000,
+            "expected": "entry",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 13000,
+            "expected": "closet",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 17000,
+            "expected": "kitchen",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 29000,
+            "expected": "living_room",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 37000,
+            "expected": "living_room",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 39000,
+            "expected": "living_room",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 47000,
+            "expected": "laundry",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 75000,
+            "expected": "bedroom",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 7000,
+            "expected": "closet",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 9000,
+            "expected": "closet",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 41000,
+            "expected": "hallway",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 43000,
+            "expected": "laundry",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 45000,
+            "expected": "laundry",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 55000,
+            "expected": "closet",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 57000,
+            "expected": "closet",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 59000,
+            "expected": "closet",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 61000,
+            "expected": "hallway",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 73000,
+            "expected": "bedroom",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 77000,
+            "expected": "bedroom",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 87000,
+            "expected": "hallway",
+            "predicted": "unknown",
+            "missing": false
+          }
+        ]
+      },
+      "categorySupport": {
+        "entry": {
+          "positiveSamples": 3,
+          "accepted": 0,
+          "supportingProperties": 0,
+          "status": "insufficient_or_conflicting_evidence"
+        },
+        "living_room": {
+          "positiveSamples": 7,
+          "accepted": 4,
+          "supportingProperties": 1,
+          "status": "development_candidate"
+        },
+        "dining": {
+          "positiveSamples": 0,
+          "accepted": 0,
+          "supportingProperties": 0,
+          "status": "insufficient_or_conflicting_evidence"
+        },
+        "kitchen": {
+          "positiveSamples": 6,
+          "accepted": 5,
+          "supportingProperties": 2,
+          "status": "development_candidate"
+        },
+        "bedroom": {
+          "positiveSamples": 13,
+          "accepted": 10,
+          "supportingProperties": 2,
+          "status": "development_candidate"
+        },
+        "bathroom": {
+          "positiveSamples": 11,
+          "accepted": 11,
+          "supportingProperties": 2,
+          "status": "development_candidate"
+        },
+        "office": {
+          "positiveSamples": 0,
+          "accepted": 0,
+          "supportingProperties": 0,
+          "status": "insufficient_or_conflicting_evidence"
+        },
+        "laundry": {
+          "positiveSamples": 3,
+          "accepted": 0,
+          "supportingProperties": 0,
+          "status": "insufficient_or_conflicting_evidence"
+        },
+        "closet": {
+          "positiveSamples": 6,
+          "accepted": 0,
+          "supportingProperties": 0,
+          "status": "insufficient_or_conflicting_evidence"
+        },
+        "balcony": {
+          "positiveSamples": 0,
+          "accepted": 0,
+          "supportingProperties": 0,
+          "status": "insufficient_or_conflicting_evidence"
+        },
+        "stairs": {
+          "positiveSamples": 0,
+          "accepted": 0,
+          "supportingProperties": 0,
+          "status": "insufficient_or_conflicting_evidence"
+        },
+        "garage": {
+          "positiveSamples": 0,
+          "accepted": 0,
+          "supportingProperties": 0,
+          "status": "insufficient_or_conflicting_evidence"
+        },
+        "exterior": {
+          "positiveSamples": 0,
+          "accepted": 0,
+          "supportingProperties": 0,
+          "status": "insufficient_or_conflicting_evidence"
+        },
+        "hallway": {
+          "positiveSamples": 9,
+          "accepted": 6,
+          "supportingProperties": 2,
+          "status": "development_candidate"
+        }
+      }
+    },
+    {
+      "recipe": {
+        "engine_version": "0.2.0",
+        "version": "residential-v1",
+        "models": [
+          {
+            "kind": "siglip2",
+            "repository": "google/siglip2-base-patch16-224",
+            "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+            "files": {
+              "config.json": "fe8b5fe6d5734360678fd71c11c21e1ea3364bd8598d34295d9206335973ffd7",
+              "model.safetensors": "612923381c76ec5a9bed335d1c48827e3f2e506ac31b044b63b2031fadee6a0b",
+              "preprocessor_config.json": "9b36b57ebaf20f09bf4c22100ccc21877ea6bfe5aead0c00c59f8af8ccefacfc",
+              "special_tokens_map.json": "baec30ea10906f16adb8c18af7a34023002c1746542612b8b41c9f09e1351351",
+              "tokenizer.json": "cb9140fae3ac5122c972d37adf83e1248471a38147ad76f8215c8872c6fd8322",
+              "tokenizer.model": "61a7b147390c64585d6c3543dd6fc636906c9af3865a5548f27f31aee1d4c8e2",
+              "tokenizer_config.json": "14afe629fe4959b9e0d51e1852b8d9f7ad074f90a1a7125a4fcdd17f06e78fc8"
+            }
+          }
+        ],
+        "coarse_step_ms": 1000,
+        "fine_step_ms": 200,
+        "refinement_radius_ms": 3000,
+        "max_frames": 1200,
+        "persistence_ms": 2000,
+        "minimum_visit_ms": 3000,
+        "score_threshold": 0.55,
+        "margin": 0.1,
+        "object_weight": 0.15,
+        "decision": {
+          "version": "calibrated-v1",
+          "areas": {
+            "entry": {
+              "enabled": false,
+              "score_threshold": 1.0,
+              "margin": 1.0
+            },
+            "living_room": {
+              "enabled": true,
+              "score_threshold": 0.028630935520465885,
+              "margin": 0.009411359205842018
+            },
+            "dining": {
+              "enabled": false,
+              "score_threshold": 1.0,
+              "margin": 1.0
+            },
+            "kitchen": {
+              "enabled": true,
+              "score_threshold": 0.01649105513934046,
+              "margin": 0.01513152326697309
+            },
+            "bedroom": {
+              "enabled": true,
+              "score_threshold": 0.007166370982304215,
+              "margin": 0.005224227438399491
+            },
+            "bathroom": {
+              "enabled": true,
+              "score_threshold": 0.013758187337468067,
+              "margin": 0.012813101491095342
+            },
+            "office": {
+              "enabled": false,
+              "score_threshold": 1.0,
+              "margin": 1.0
+            },
+            "laundry": {
+              "enabled": false,
+              "score_threshold": 1.0,
+              "margin": 1.0
+            },
+            "closet": {
+              "enabled": false,
+              "score_threshold": 1.0,
+              "margin": 1.0
+            },
+            "balcony": {
+              "enabled": false,
+              "score_threshold": 1.0,
+              "margin": 1.0
+            },
+            "stairs": {
+              "enabled": false,
+              "score_threshold": 1.0,
+              "margin": 1.0
+            },
+            "garage": {
+              "enabled": false,
+              "score_threshold": 1.0,
+              "margin": 1.0
+            },
+            "exterior": {
+              "enabled": false,
+              "score_threshold": 1.0,
+              "margin": 1.0
+            },
+            "hallway": {
+              "enabled": true,
+              "score_threshold": 0.0760908997617662,
+              "margin": 0.057901994642634236
+            }
+          },
+          "smoothing_ms": 1600,
+          "max_gap_ms": 1200,
+          "minimum_support": 0.6,
+          "development_hash": "8aead255506f28d063cd6fb0df871aa71c79f0925590d09b44f94144a92ed825"
+        }
+      },
+      "configHash": "f6767556e79a952afe8806f7dee09edf782e9f1bfe9a352bfff7820051dbd4bf",
+      "metrics": {
+        "counts": {
+          "reviewed": 90,
+          "clear": 58,
+          "humanReviewed": 0,
+          "accepted": 35,
+          "correct": 35,
+          "abstained": 23,
+          "ambiguousOrTransition": 32
+        },
+        "properties": 2,
+        "precision": 1.0,
+        "sampleCoverage": 0.603448275862069,
+        "confusion": {
+          "entry->unknown": 3,
+          "kitchen->unknown": 2,
+          "closet->unknown": 6,
+          "kitchen->kitchen": 4,
+          "living_room->living_room": 4,
+          "living_room->unknown": 3,
+          "hallway->hallway": 6,
+          "laundry->unknown": 3,
+          "bedroom->bedroom": 10,
+          "bedroom->unknown": 3,
+          "bathroom->bathroom": 11,
+          "hallway->unknown": 3
+        },
+        "categories": {
+          "entry": {
+            "samples": 3,
+            "correct": 0,
+            "abstained": 3
+          },
+          "kitchen": {
+            "samples": 6,
+            "correct": 4,
+            "abstained": 2
+          },
+          "closet": {
+            "samples": 6,
+            "correct": 0,
+            "abstained": 6
+          },
+          "living_room": {
+            "samples": 7,
+            "correct": 4,
+            "abstained": 3
+          },
+          "hallway": {
+            "samples": 9,
+            "correct": 6,
+            "abstained": 3
+          },
+          "laundry": {
+            "samples": 3,
+            "correct": 0,
+            "abstained": 3
+          },
+          "bedroom": {
+            "samples": 13,
+            "correct": 10,
+            "abstained": 3
+          },
+          "bathroom": {
+            "samples": 11,
+            "correct": 11,
+            "abstained": 0
+          }
+        },
+        "errors": [
+          {
+            "videoId": "listing-01",
+            "atMs": 1000,
+            "expected": "entry",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 3000,
+            "expected": "entry",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 5000,
+            "expected": "entry",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 9000,
+            "expected": "kitchen",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 13000,
+            "expected": "closet",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 17000,
+            "expected": "kitchen",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 29000,
+            "expected": "living_room",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 37000,
+            "expected": "living_room",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 39000,
+            "expected": "living_room",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 47000,
+            "expected": "laundry",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-01",
+            "atMs": 75000,
+            "expected": "bedroom",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 7000,
+            "expected": "closet",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 9000,
+            "expected": "closet",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 41000,
+            "expected": "hallway",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 43000,
+            "expected": "laundry",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 45000,
+            "expected": "laundry",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 55000,
+            "expected": "closet",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 57000,
+            "expected": "closet",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 59000,
+            "expected": "closet",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 61000,
+            "expected": "hallway",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 73000,
+            "expected": "bedroom",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 77000,
+            "expected": "bedroom",
+            "predicted": "unknown",
+            "missing": false
+          },
+          {
+            "videoId": "listing-02",
+            "atMs": 87000,
+            "expected": "hallway",
+            "predicted": "unknown",
+            "missing": false
+          }
+        ]
+      },
+      "categorySupport": {
+        "entry": {
+          "positiveSamples": 3,
+          "accepted": 0,
+          "supportingProperties": 0,
+          "status": "insufficient_or_conflicting_evidence"
+        },
+        "living_room": {
+          "positiveSamples": 7,
+          "accepted": 4,
+          "supportingProperties": 1,
+          "status": "development_candidate"
+        },
+        "dining": {
+          "positiveSamples": 0,
+          "accepted": 0,
+          "supportingProperties": 0,
+          "status": "insufficient_or_conflicting_evidence"
+        },
+        "kitchen": {
+          "positiveSamples": 6,
+          "accepted": 4,
+          "supportingProperties": 2,
+          "status": "development_candidate"
+        },
+        "bedroom": {
+          "positiveSamples": 13,
+          "accepted": 10,
+          "supportingProperties": 2,
+          "status": "development_candidate"
+        },
+        "bathroom": {
+          "positiveSamples": 11,
+          "accepted": 11,
+          "supportingProperties": 2,
+          "status": "development_candidate"
+        },
+        "office": {
+          "positiveSamples": 0,
+          "accepted": 0,
+          "supportingProperties": 0,
+          "status": "insufficient_or_conflicting_evidence"
+        },
+        "laundry": {
+          "positiveSamples": 3,
+          "accepted": 0,
+          "supportingProperties": 0,
+          "status": "insufficient_or_conflicting_evidence"
+        },
+        "closet": {
+          "positiveSamples": 6,
+          "accepted": 0,
+          "supportingProperties": 0,
+          "status": "insufficient_or_conflicting_evidence"
+        },
+        "balcony": {
+          "positiveSamples": 0,
+          "accepted": 0,
+          "supportingProperties": 0,
+          "status": "insufficient_or_conflicting_evidence"
+        },
+        "stairs": {
+          "positiveSamples": 0,
+          "accepted": 0,
+          "supportingProperties": 0,
+          "status": "insufficient_or_conflicting_evidence"
+        },
+        "garage": {
+          "positiveSamples": 0,
+          "accepted": 0,
+          "supportingProperties": 0,
+          "status": "insufficient_or_conflicting_evidence"
+        },
+        "exterior": {
+          "positiveSamples": 0,
+          "accepted": 0,
+          "supportingProperties": 0,
+          "status": "insufficient_or_conflicting_evidence"
+        },
+        "hallway": {
+          "positiveSamples": 9,
+          "accepted": 6,
+          "supportingProperties": 2,
+          "status": "development_candidate"
+        }
+      }
+    }
+  ],
+  "automaticPublication": false,
+  "qualified": false,
+  "status": "development_only",
+  "heldOutDataUsedForSelection": false
+}

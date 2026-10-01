@@ -1,0 +1,344 @@
+{
+  "recordedAt": "2026-10-01T16:28:01.120655+00:00",
+  "state": {
+    "jobs": [
+      {
+        "id": "72c6532a-1846-4818-a3d4-eca0c6388795",
+        "state": "ready",
+        "frames": 456,
+        "failure": null,
+        "listing": "8f04759a-64a0-584e-afa2-c46236537956",
+        "metrics": {
+          "peakGpuBytes": null,
+          "peakRssBytes": 5618245632,
+          "probeSeconds": 0.20921472399999885,
+          "peakDiskBytes": 6697383,
+          "analyzedFrames": 456,
+          "elapsedSeconds": 398.451818736,
+          "analysisSeconds": 398.671084544,
+          "resourceSamples": 782,
+          "integritySeconds": 0.00917395999999826,
+          "availableDiskBytes": 9223372035299340000,
+          "availableMemoryBytes": 725486366720,
+          "coarseExtractionSeconds": 2.660022213000005,
+          "refinementExtractionSeconds": 3.617334894000251
+        },
+        "attempts": 2,
+        "chapters": [],
+        "completedAt": "2026-10-01T16:01:58.674006+00:00"
+      },
+      {
+        "id": "a0b4086a-92e5-468c-8d3f-37528d78a6e1",
+        "state": "ready",
+        "frames": 439,
+        "failure": null,
+        "listing": "b77fb612-8580-578b-a3e0-bc4a3a3894a9",
+        "metrics": {
+          "peakGpuBytes": null,
+          "peakRssBytes": 5594247168,
+          "probeSeconds": 0.2632174539999994,
+          "peakDiskBytes": 5239978,
+          "analyzedFrames": 439,
+          "elapsedSeconds": 510.40520585999997,
+          "analysisSeconds": 510.682524458,
+          "resourceSamples": 998,
+          "integritySeconds": 0.012948627000000101,
+          "availableDiskBytes": 9223372035298091000,
+          "availableMemoryBytes": 425280344064,
+          "coarseExtractionSeconds": 3.108881970999974,
+          "refinementExtractionSeconds": 4.612964400000095
+        },
+        "attempts": 2,
+        "chapters": [],
+        "completedAt": "2026-10-01T16:16:09.507211+00:00"
+      }
+    ],
+    "budget": {
+      "id": true,
+      "limit_usd": 50,
+      "spent_usd": 0,
+      "reserved_usd": 10,
+      "concurrency_limit": 4,
+      "attempt_reservation_usd": 2
+    },
+    "attempts": [
+      {
+        "id": "0d0f244d-c3ae-4c38-bdfc-4908455a35ba",
+        "jobId": "a0b4086a-92e5-468c-8d3f-37528d78a6e1",
+        "actual": null,
+        "engine": "25436d2976519b47983f33c3690f89214b412091ec147d8b8dcfb1d83f2a8e27",
+        "cleaned": "2026-10-01T16:17:05.532783+00:00",
+        "started": "2026-10-01T16:07:35.064616+00:00",
+        "finished": "2026-10-01T16:16:09.507211+00:00",
+        "reserved": 2,
+        "execution": {
+          "callId": "fc-01M3W3GA71GVG2MX14F5BF840T"
+        },
+        "diagnostics": {
+          "peakRssBytes": 5594247168,
+          "probeSeconds": 0.2632174539999994,
+          "peakDiskBytes": 5239978,
+          "analyzedFrames": 439,
+          "elapsedSeconds": 510.40520585999997,
+          "analysisSeconds": 510.682524458,
+          "resourceSamples": 998,
+          "transferSeconds": 1.860329016999998,
+          "integritySeconds": 0.012948627000000101,
+          "availableDiskBytes": 9223372035298091000,
+          "modelStartupSeconds": 23.739812502,
+          "availableMemoryBytes": 425280344064,
+          "coarseExtractionSeconds": 3.108881970999974,
+          "refinementExtractionSeconds": 4.612964400000095
+        }
+      },
+      {
+        "id": "e8d528d9-99a0-441c-ac3d-7212452fc8be",
+        "jobId": "72c6532a-1846-4818-a3d4-eca0c6388795",
+        "actual": null,
+        "engine": null,
+        "cleaned": "2026-10-01T13:31:01.184236+00:00",
+        "started": "2026-10-01T13:28:26.767448+00:00",
+        "finished": "2026-10-01T13:30:08.922626+00:00",
+        "reserved": 2,
+        "execution": {
+          "callId": "fc-01M3VTD1XKK6ZH98S0K5ZPMV8J"
+        },
+        "diagnostics": {
+          "code": "media_decode_failed"
+        }
+      },
+      {
+        "id": "62b73222-0078-4642-a614-3d04ed4ff319",
+        "jobId": "a0b4086a-92e5-468c-8d3f-37528d78a6e1",
+        "actual": null,
+        "engine": null,
+        "cleaned": "2026-10-01T13:32:01.0674+00:00",
+        "started": "2026-10-01T13:29:26.761798+00:00",
+        "finished": "2026-10-01T13:31:25.783865+00:00",
+        "reserved": 2,
+        "execution": {
+          "callId": "fc-01M3VTEWHEZ01E0E8J718E85QF"
+        },
+        "diagnostics": {
+          "code": "media_decode_failed"
+        }
+      },
+      {
+        "id": "fea4d119-458a-4031-9547-2ab0195efb2b",
+        "jobId": "72c6532a-1846-4818-a3d4-eca0c6388795",
+        "actual": null,
+        "engine": "25436d2976519b47983f33c3690f89214b412091ec147d8b8dcfb1d83f2a8e27",
+        "cleaned": "2026-10-01T16:02:04.561015+00:00",
+        "started": "2026-10-01T15:55:19.409776+00:00",
+        "finished": "2026-10-01T16:01:58.674006+00:00",
+        "reserved": 2,
+        "execution": {
+          "callId": "fc-01M3W2T8A5PDANVB9VSPKRAW65"
+        },
+        "diagnostics": {
+          "peakRssBytes": 5618245632,
+          "probeSeconds": 0.20921472399999885,
+          "peakDiskBytes": 6697383,
+          "analyzedFrames": 456,
+          "elapsedSeconds": 398.451818736,
+          "analysisSeconds": 398.671084544,
+          "resourceSamples": 782,
+          "transferSeconds": 0.43454061100000274,
+          "integritySeconds": 0.00917395999999826,
+          "availableDiskBytes": 9223372035299340000,
+          "modelStartupSeconds": 13.797540441,
+          "availableMemoryBytes": 725486366720,
+          "coarseExtractionSeconds": 2.660022213000005,
+          "refinementExtractionSeconds": 3.617334894000251
+        }
+      }
+    ],
+    "activeHolds": 0,
+    "publishedChapters": 0
+  },
+  "boundary": {
+    "inputs": [
+      {
+        "bytes": 11121631,
+        "jobId": "72c6532a-1846-4818-a3d4-eca0c6388795",
+        "width": 480,
+        "height": 848,
+        "checksum": "7c5a2383039e4a7cc41092f484669b989b9a17ef2ba0270e11b3ba512956408e",
+        "variantId": "431f7ef6-23ac-4988-aab3-ff10d4920d02",
+        "durationMs": 91267,
+        "manifestId": "44d5f5ec-88ea-4cdc-b569-1f7e44bb3925",
+        "verifiedAt": "2026-09-22T10:55:46.211661+00:00",
+        "manifestState": "retained"
+      },
+      {
+        "bytes": 12367988,
+        "jobId": "a0b4086a-92e5-468c-8d3f-37528d78a6e1",
+        "width": 480,
+        "height": 816,
+        "checksum": "554c1325967a43c02c8c2dc10be803a41a7af83168fb1d5b93f0529ee931277d",
+        "variantId": "8d3c026c-0e73-4409-9b96-7114a4529fca",
+        "durationMs": 87767,
+        "manifestId": "ca9e4c3d-d794-4cfe-a4bd-443f40bfe934",
+        "verifiedAt": "2026-09-22T10:58:25.473951+00:00",
+        "manifestState": "retained"
+      }
+    ],
+    "policies": [
+      {
+        "engine": "25436d2976519b47983f33c3690f89214b412091ec147d8b8dcfb1d83f2a8e27",
+        "admitAll": false,
+        "admission": false,
+        "revisions": [
+          "651058c2-3b83-495c-995f-b12d7e7a625f",
+          "fd4da7ff-b76c-4a73-b77d-02135a58d86a"
+        ],
+        "autoPublish": false
+      }
+    ],
+    "migrations": [
+      "20261001140000",
+      "20261001150000",
+      "20261001160000"
+    ],
+    "engineRollout": [
+      {
+        "id": 1,
+        "reason": "Balanced FFmpeg refinement expression; structured private diagnostics and failed-attempt telemetry; verified production worker health",
+        "created_at": "2026-10-01T15:54:28.837201+00:00",
+        "config_hash": "5ecc485cdd82023ffdde6ef24f2702c9fad524fcd95fd61d5a1a6960ebac431e",
+        "engine_hash": "25436d2976519b47983f33c3690f89214b412091ec147d8b8dcfb1d83f2a8e27",
+        "previous_hash": "09e4b05bac48a11895816596e57ed1aca8d0171b174d4c843a8f0df16a847439"
+      }
+    ]
+  },
+  "rootCause": "FFmpeg rejects the left-deep dense select expression during refinement; balanced expression passes with the same PTS and resident model.",
+  "before": {
+    "image": "im-WjojJIvtQEl7JltSSeHhAd",
+    "engineHash": "09e4b05bac48a11895816596e57ed1aca8d0171b174d4c843a8f0df16a847439",
+    "failedStage": "refinement_frames",
+    "stderrEvidence": [
+      "Error while parsing expression",
+      "Failed to inject frame into filter network: Cannot allocate memory"
+    ],
+    "reproductionCall": "fc-01M3VY047CWEZ15Z2MEM6YWWSG"
+  },
+  "after": {
+    "image": "im-Nuypyqs3NnDAiXCti8fJae",
+    "engineHash": "25436d2976519b47983f33c3690f89214b412091ec147d8b8dcfb1d83f2a8e27",
+    "bffDeployment": "74926149-673c-4bb6-859b-904e13424f9e",
+    "ffmpeg": "5.1.9-0+deb12u1",
+    "recipeHash": "5ecc485cdd82023ffdde6ef24f2702c9fad524fcd95fd61d5a1a6960ebac431e",
+    "modelRevision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+    "cpu": 4,
+    "memoryMiB": 8192
+  },
+  "correctedDecoderStages": [
+    {
+      "stage": "0:probe",
+      "fixedThreads": false,
+      "returncode": 0,
+      "elapsedSeconds": 0.501921372,
+      "stderrTail": ""
+    },
+    {
+      "stage": "0:null_decode",
+      "fixedThreads": false,
+      "returncode": 0,
+      "elapsedSeconds": 2.6576684340000005,
+      "stderrTail": ""
+    },
+    {
+      "stage": "0:coarse_no_model",
+      "fixedThreads": false,
+      "returncode": 0,
+      "elapsedSeconds": 2.9634304259999995,
+      "stderrTail": ""
+    },
+    {
+      "stage": "1:probe",
+      "fixedThreads": false,
+      "returncode": 0,
+      "elapsedSeconds": 0.22128204699999898,
+      "stderrTail": ""
+    },
+    {
+      "stage": "1:null_decode",
+      "fixedThreads": false,
+      "returncode": 0,
+      "elapsedSeconds": 2.4689736399999997,
+      "stderrTail": ""
+    },
+    {
+      "stage": "1:coarse_no_model",
+      "fixedThreads": false,
+      "returncode": 0,
+      "elapsedSeconds": 2.7901805399999997,
+      "stderrTail": ""
+    },
+    {
+      "stage": "model_warmup",
+      "elapsedSeconds": 19.232124677
+    },
+    {
+      "stage": "0:coarse_model_resident",
+      "fixedThreads": false,
+      "returncode": 0,
+      "elapsedSeconds": 3.004122733999999,
+      "stderrTail": "",
+      "frames": 92
+    },
+    {
+      "stage": "0:refinement_model_resident",
+      "fixedThreads": false,
+      "returncode": 0,
+      "elapsedSeconds": 3.634217849999999,
+      "stderrTail": "",
+      "frames": 365
+    },
+    {
+      "stage": "1:coarse_model_resident",
+      "fixedThreads": false,
+      "returncode": 0,
+      "elapsedSeconds": 2.8462308860000007,
+      "stderrTail": "",
+      "frames": 88
+    },
+    {
+      "stage": "1:refinement_model_resident",
+      "fixedThreads": false,
+      "returncode": 0,
+      "elapsedSeconds": 3.364213871000004,
+      "stderrTail": "",
+      "frames": 352
+    }
+  ],
+  "validation": {
+    "packageTests": 57,
+    "bffTests": 31,
+    "costReportTests": 2,
+    "database": "passed including two-session cleanup races and expired leases",
+    "typecheck": "passed",
+    "unchangedInputIdentities": true,
+    "visualFrameReview": "beginning/middle/end upright, complete frame",
+    "containersAfterPilot": [],
+    "shutdownEvents": [
+      "2026-10-01T16:03:47Z",
+      "2026-10-01T16:17:23Z"
+    ],
+    "providerCallResults": {
+      "fc-01M3W2T8A5PDANVB9VSPKRAW65": {
+        "status": "completed"
+      },
+      "fc-01M3W3GA71GVG2MX14F5BF840T": {
+        "status": "completed"
+      }
+    },
+    "localTemporaryProcessedCopiesDeleted": true
+  },
+  "limitations": [
+    "Both models abstained: successful processing is not room-recognition qualification.",
+    "Five-minute capacity and model-quality gates remain unqualified.",
+    "Provider charges available as app/hour/resource snapshots; final per-attempt allocation pending.",
+    "Available-memory/disk observations are host/virtual-filesystem values, not the configured container allowance."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "configHash": "0a9698495fc852916026ee6c88f6cc7a5a866fc072c93ede524f8b4f0865d370",
+  "datasetHash": "2c475467d50f966e19e5ea5d0680c97928e9b345b30826265cd366faa87ed54d",
+  "status": "pending_independent_annotations",
+  "metrics": {
+    "counts": {},
+    "properties": 0,
+    "precision": null,
+    "sampleCoverage": 0,
+    "confusion": {},
+    "categories": {},
+    "errors": []
+  },
+  "qualified": false,
+  "automaticPublication": false,
+  "boundaryQualification": "requires_full_visit_annotations_and_existing_evaluate_command"
+}

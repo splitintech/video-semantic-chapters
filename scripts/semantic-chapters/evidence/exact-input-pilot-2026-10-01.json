@@ -1,0 +1,38 @@
+{
+  "migration": "20261001120000",
+  "databaseSuite": "passed",
+  "production": [
+    {
+      "jobs": [
+        {
+          "state": "failed",
+          "attempts": 1,
+          "listingId": "8f04759a-64a0-584e-afa2-c46236537956",
+          "failureCode": "media_decode_failed"
+        },
+        {
+          "state": "failed",
+          "attempts": 1,
+          "listingId": "b77fb612-8580-578b-a3e0-bc4a3a3894a9",
+          "failureCode": "media_decode_failed"
+        }
+      ],
+      "active_chapter_holds": 0,
+      "budget": {
+        "id": true,
+        "limit_usd": 50,
+        "spent_usd": 0,
+        "reserved_usd": 4,
+        "attempt_reservation_usd": 2,
+        "concurrency_limit": 4
+      },
+      "policies": [
+        {
+          "admitted": 2,
+          "autoPublish": false,
+          "broadAdmission": false
+        }
+      ]
+    }
+  ]
+}
