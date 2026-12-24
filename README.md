@@ -1,5 +1,26 @@
 # video-semantic-chapters
 
+**Turn a continuous property walkthrough into suggested room chapters for an editor to review.**
+
+![Local command list for analysis, validation, evaluation, benchmarking and worker operations](docs/screenshots/overview.png)
+
+*Rendered help output. Listing commands does not load a model or analyze a property.*
+
+[Install](#install) · [Input and output contracts](#contracts) · [Evaluation](#evaluation) · [Model licensing](#licensing)
+
+## Review a first walkthrough
+
+A property team can use candidate timestamps to check a long recording, compare results across processing recipes or prepare a navigation list for an editor. Start with a clip you are authorized to process and keep review separate from publication.
+
+1. Install the local dependencies, then run `video-semantic-chapters --help`. Confirm that both FFmpeg and ffprobe are available before analyzing a file.
+2. Copy [the request template](examples/request.template.json) into a private working directory. Use the actual file identity, checksum, duration and model locks for that clip.
+3. Run the analysis and validation commands below. Compare proposed boundaries against playback. Inspect doorways, repeated rooms and quick camera turns where a suggestion may need correction.
+4. Keep the reviewed result with the input revision. For a batch, evaluate against labeled examples before applying a recipe to other properties.
+
+If validation fails, check that the request still matches the original file. Re-encoding a video changes its bytes and can also change its timing. A valid result describes the structure of the output. Room recognition still needs evaluation.
+
+### Processing options
+
 Local, asynchronous room chapter suggestions for continuous residential walkthroughs.
 Python API, CLI and optional Modal/Daytona execution adapters. No hosted AI API is used.
 
