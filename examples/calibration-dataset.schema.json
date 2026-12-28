@@ -1,0 +1,226 @@
+{
+  "$defs": {
+    "Area": {
+      "enum": [
+        "entry",
+        "living_room",
+        "dining",
+        "kitchen",
+        "bedroom",
+        "bathroom",
+        "office",
+        "laundry",
+        "closet",
+        "balcony",
+        "stairs",
+        "garage",
+        "exterior",
+        "hallway",
+        "unknown"
+      ],
+      "title": "Area",
+      "type": "string"
+    },
+    "CalibrationVideo": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "propertyId": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Propertyid",
+          "type": "string"
+        },
+        "split": {
+          "enum": [
+            "development",
+            "test"
+          ],
+          "title": "Split",
+          "type": "string"
+        },
+        "checksum": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Checksum",
+          "type": "string"
+        },
+        "outputRevision": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Outputrevision",
+          "type": "string"
+        },
+        "durationMs": {
+          "maximum": 300000,
+          "minimum": 0,
+          "title": "Durationms",
+          "type": "integer"
+        },
+        "evaluationAuthorized": {
+          "const": true,
+          "title": "Evaluationauthorized",
+          "type": "boolean"
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/Observation"
+          },
+          "maxItems": 1200,
+          "title": "Observations",
+          "type": "array"
+        },
+        "labels": {
+          "items": {
+            "$ref": "#/$defs/FrameLabel"
+          },
+          "maxItems": 1200,
+          "title": "Labels",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "propertyId",
+        "split",
+        "checksum",
+        "outputRevision",
+        "durationMs",
+        "evaluationAuthorized",
+        "observations",
+        "labels"
+      ],
+      "title": "CalibrationVideo",
+      "type": "object"
+    },
+    "FrameLabel": {
+      "additionalProperties": false,
+      "properties": {
+        "atMs": {
+          "maximum": 300000,
+          "minimum": 0,
+          "title": "Atms",
+          "type": "integer"
+        },
+        "areaType": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Area"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reviewer": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Reviewer",
+          "type": "string"
+        },
+        "reviewerType": {
+          "enum": [
+            "human",
+            "assistant"
+          ],
+          "title": "Reviewertype",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "clear",
+            "ambiguous",
+            "transition"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "atMs",
+        "reviewer",
+        "reviewerType",
+        "status"
+      ],
+      "title": "FrameLabel",
+      "type": "object"
+    },
+    "Observation": {
+      "additionalProperties": false,
+      "properties": {
+        "atMs": {
+          "maximum": 300000,
+          "minimum": 0,
+          "title": "Atms",
+          "type": "integer"
+        },
+        "scores": {
+          "additionalProperties": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/Area"
+          },
+          "title": "Scores",
+          "type": "object"
+        },
+        "embedding": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2048,
+          "title": "Embedding",
+          "type": "array"
+        }
+      },
+      "required": [
+        "atMs",
+        "scores"
+      ],
+      "title": "Observation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1,
+      "default": 1,
+      "title": "Schemaversion",
+      "type": "integer"
+    },
+    "sourceEngineHash": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Sourceenginehash",
+      "type": "string"
+    },
+    "evidenceRecipeHash": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Evidencerecipehash",
+      "type": "string"
+    },
+    "videos": {
+      "items": {
+        "$ref": "#/$defs/CalibrationVideo"
+      },
+      "maxItems": 1000,
+      "minItems": 1,
+      "title": "Videos",
+      "type": "array"
+    }
+  },
+  "required": [
+    "sourceEngineHash",
+    "evidenceRecipeHash",
+    "videos"
+  ],
+  "title": "CalibrationDataset",
+  "type": "object"
+}

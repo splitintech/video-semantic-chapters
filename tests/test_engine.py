@@ -54,7 +54,10 @@ def test_synthetic_video_real_ffmpeg_pts_and_same_timeline(tmp_path):
     class Fake:
         def predict(self,image): return {Area.KITCHEN:.95},[]
     request=AnalysisRequest(inputId='synthetic',outputRevision='v1',checksum=checksum(path),durationMs=6000,recipe=Recipe())
-    result=analyze(path,request,Fake())
+    recorded=[]
+    result=analyze(path,request,Fake(),observation_sink=recorded.append)
+    assert len(recorded)==result.analyzedFrames
+    assert all(not o.embedding for o in recorded)
     assert result.chapters[0].startMs==0 and result.chapters[0].endMs==6000
     assert result.analyzedFrames<=1200 and '00:00:06.000' in webvtt(result)
 

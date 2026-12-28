@@ -21,6 +21,6 @@ class ScopedArtifactStore:
                     digest.update(chunk);target.write(chunk)
         if count!=self.size or digest.hexdigest()!=self.checksum: raise AnalysisError('input_integrity_failed')
     def write_diagnostics(self,metadata):
-        allowed={'peakRssBytes','peakDiskBytes','peakGpuBytes','resourceSamples','elapsedSeconds','analyzedFrames'}
-        if set(metadata)-allowed: raise ValueError('diagnostic_fields_invalid')
+        from .contracts import AttemptMetrics
+        metadata = AttemptMetrics.model_validate(metadata).model_dump(mode='json', exclude_none=True)
         self.client.call('diagnostics',{'attemptId':self.attempt_id,'metadata':metadata})

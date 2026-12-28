@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "sourceEngineHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "evidenceRecipeHash": "b363ce44efc45362bdfcce0655c8cf2798046383fa1fd0a3cbc458f81a5c4608",
+  "videos": [
+    {
+      "id": "synthetic-kitchen",
+      "propertyId": "synthetic-property",
+      "split": "development",
+      "checksum": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "outputRevision": "synthetic-v1",
+      "durationMs": 6000,
+      "evaluationAuthorized": true,
+      "observations": [
+        {
+          "atMs": 0,
+          "scores": {
+            "kitchen": 0.05,
+            "bedroom": 0.001
+          },
+          "embedding": []
+        },
+        {
+          "atMs": 1000,
+          "scores": {
+            "kitchen": 0.05,
+            "bedroom": 0.001
+          },
+          "embedding": []
+        },
+        {
+          "atMs": 2000,
+          "scores": {
+            "kitchen": 0.05,
+            "bedroom": 0.001
+          },
+          "embedding": []
+        },
+        {
+          "atMs": 3000,
+          "scores": {
+            "kitchen": 0.05,
+            "bedroom": 0.001
+          },
+          "embedding": []
+        },
+        {
+          "atMs": 4000,
+          "scores": {
+            "kitchen": 0.05,
+            "bedroom": 0.001
+          },
+          "embedding": []
+        },
+        {
+          "atMs": 5000,
+          "scores": {
+            "kitchen": 0.05,
+            "bedroom": 0.001
+          },
+          "embedding": []
+        }
+      ],
+      "labels": [
+        {
+          "atMs": 0,
+          "areaType": "kitchen",
+          "reviewer": "synthetic-fixture-not-real-review",
+          "reviewerType": "assistant",
+          "status": "clear"
+        },
+        {
+          "atMs": 1000,
+          "areaType": "kitchen",
+          "reviewer": "synthetic-fixture-not-real-review",
+          "reviewerType": "assistant",
+          "status": "clear"
+        },
+        {
+          "atMs": 2000,
+          "areaType": "kitchen",
+          "reviewer": "synthetic-fixture-not-real-review",
+          "reviewerType": "assistant",
+          "status": "clear"
+        },
+        {
+          "atMs": 3000,
+          "areaType": "kitchen",
+          "reviewer": "synthetic-fixture-not-real-review",
+          "reviewerType": "assistant",
+          "status": "clear"
+        },
+        {
+          "atMs": 4000,
+          "areaType": "kitchen",
+          "reviewer": "synthetic-fixture-not-real-review",
+          "reviewerType": "assistant",
+          "status": "clear"
+        },
+        {
+          "atMs": 5000,
+          "areaType": "kitchen",
+          "reviewer": "synthetic-fixture-not-real-review",
+          "reviewerType": "assistant",
+          "status": "clear"
+        }
+      ]
+    }
+  ]
+}
