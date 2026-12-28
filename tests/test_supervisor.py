@@ -62,3 +62,26 @@ def test_worker_ignoring_termination_is_force_killed():
     assert time.monotonic()-started < 6
     assert not resident.process.is_alive()
     assert resident.process.exitcode != 0
+
+
+def diagnostic_child(connection,recipe,device):
+    connection.send({'ready':True})
+    connection.recv()
+    connection.send({'error':'media_decode_failed','diagnostic':{'version':1,'stage':'refinement_frames'},'metrics':{'analyzedFrames':92}})
+    connection.close()
+
+
+def test_structured_failure_survives_child_boundary():
+    import threading,time
+    from pathlib import Path
+    from video_semantic_chapters.supervisor import InferenceProcess
+    from video_semantic_chapters.contracts import Recipe,AnalysisRequest
+    from video_semantic_chapters.media import AnalysisError
+    import pytest
+    recipe=Recipe();worker=InferenceProcess(recipe,target=diagnostic_child)
+    try:
+        with pytest.raises(AnalysisError) as caught:
+            worker.analyze(Path('unused'),AnalysisRequest(inputId='x',outputRevision='y',checksum='a'*64,durationMs=1000,recipe=recipe),threading.Event(),time.monotonic()+10)
+        assert caught.value.diagnostic['stage']=='refinement_frames'
+        assert caught.value.metrics['analyzedFrames']==92
+    finally: worker.close()

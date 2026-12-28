@@ -13,8 +13,9 @@ def _serve(connection, recipe_data, device):
     from .engine import analyze
     recipe = Recipe.model_validate(recipe_data)
     try:
+        startup = time.monotonic()
         model = EvidenceAdapter(recipe, device)
-        connection.send({'ready': True})
+        connection.send({'ready': True, 'modelStartupSeconds': time.monotonic()-startup})
         while True:
             payload = connection.recv()
             if payload is None: return
@@ -28,7 +29,7 @@ def _serve(connection, recipe_data, device):
     except EOFError:
         return
     except Exception as error:
-        connection.send({'error': str(error) if isinstance(error, AnalysisError) else 'inference_failed'})
+        connection.send({'error': str(error) if isinstance(error, AnalysisError) else 'inference_failed', 'diagnostic': getattr(error, 'diagnostic', None), 'metrics': getattr(error, 'metrics', {})})
     finally:
         connection.close()
 
@@ -40,6 +41,7 @@ class InferenceProcess:
         self.connection, child = context.Pipe()
         self.process = context.Process(target=target, args=(child, recipe.model_dump(mode='json'), device), daemon=False)
         self.ready = False
+        self.startup_seconds = None
         self._closed = False
         try:
             self.process.start()
@@ -56,12 +58,12 @@ class InferenceProcess:
                 raise AnalysisError('inference_cancelled_or_timeout')
             if not self.process.is_alive(): raise AnalysisError('inference_process_exited')
         result = self.connection.recv()
-        if 'error' in result: raise AnalysisError(result['error'])
+        if 'error' in result: raise AnalysisError(result['error'], result.get('diagnostic'), result.get('metrics'))
         return result
 
     def warm(self, cancel, deadline):
         if not self.ready:
-            self.receive(cancel, deadline)
+            self.startup_seconds = self.receive(cancel, deadline).get('modelStartupSeconds')
             self.ready = True
 
     def analyze(self, path, request, cancel, deadline):

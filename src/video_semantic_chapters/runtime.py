@@ -101,6 +101,7 @@ def run_attempt(envelope: dict, model_cache: dict | None = None):
             except Exception:
                 cancel.set(); return
     thread = None
+    metrics = {}
     try:
         execution = envelope.get("execution")
         if not execution and os.getenv("MODAL_TASK_ID"):
@@ -117,27 +118,39 @@ def run_attempt(envelope: dict, model_cache: dict | None = None):
             path = Path(directory) / "input.mp4"
             from .artifacts import ScopedArtifactStore
             artifacts = ScopedArtifactStore(client,envelope["attemptId"],descriptor["bytes"],request.checksum)
-            artifacts.download(path,cancel)
+            transfer_started = time.monotonic()
+            try: artifacts.download(path,cancel)
+            finally: metrics['transferSeconds'] = time.monotonic()-transfer_started
             key = request.recipe.identity
             if key not in cache:
                 for resident in cache.values(): resident.close()
                 cache.clear()
                 cache[key] = InferenceProcess(request.recipe, os.getenv("CHAPTER_DEVICE", "cpu"))
             if cancel.is_set(): raise AnalysisError("lease_lost")
+            metrics['modelStartupSeconds'] = getattr(cache[key], 'startup_seconds', None)
             result = cache[key].analyze(path, request, cancel, started + 1200)
             if cancel.is_set(): raise AnalysisError("lease_lost")
-            artifacts.write_diagnostics({**result.executionMetrics, "analyzedFrames": result.analyzedFrames})
+            artifacts.write_diagnostics({**result.executionMetrics, **metrics, "analyzedFrames": result.analyzedFrames})
             client.call("complete", {**body, "result": result.model_dump(mode="json")})
             return {"status": "completed"}
     except Exception as error:
-        for resident in cache.values(): resident.close()
+        for resident in cache.values():
+            try: resident.close()
+            except Exception: pass  # Preserve the original processing error.
         cache.clear()
         code = str(error) if isinstance(error, AnalysisError) else "worker_failure"
         if len(code) > 100 or not code.replace("_", "").isalnum(): code = "worker_failure"
         retryable = isinstance(error, (httpx.TransportError, httpx.HTTPStatusError)) or code in {"worker_failure", "insufficient_disk"}
-        try: client.call("fail", {**body, "code": code, "retryable": retryable})
-        except Exception: pass  # The durable reaper, not this best-effort call, owns recovery.
-        raise AnalysisError(code) from None
+        from .contracts import AttemptMetrics
+        metrics.update(getattr(error, 'metrics', {}))
+        metrics['elapsedSeconds'] = time.monotonic()-started
+        metrics = AttemptMetrics.model_validate(metrics).model_dump(mode='json', exclude_none=True)
+        try: client.call("fail", {**body, "code": code, "retryable": retryable, "metrics": metrics, **({"diagnostic": error.diagnostic} if isinstance(error, AnalysisError) and error.diagnostic else {})})
+        except Exception:
+            import json
+            print(json.dumps({'event':'chapter_failure_report_unavailable','code':code,
+                'diagnostic':getattr(error,'diagnostic',None), 'metrics':metrics}), flush=True)
+        raise AnalysisError(code, getattr(error, "diagnostic", None)) from None
     finally:
         if cancel.is_set() or model_cache is None:
             for resident in cache.values(): resident.close()

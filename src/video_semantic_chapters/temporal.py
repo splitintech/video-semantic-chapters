@@ -10,13 +10,21 @@ def winner(observation: Observation, recipe: Recipe) -> tuple[Area, float]:
         return Area.UNKNOWN, 0
     area, score = ranked[0]
     second = ranked[1][1] if len(ranked) > 1 else 0
-    if score < recipe.score_threshold or score - second < recipe.margin:
+    threshold, margin = recipe.score_threshold, recipe.margin
+    if recipe.decision is not None:
+        rule = recipe.decision.areas.get(area)
+        if area == Area.UNKNOWN or rule is None or not rule.enabled:
+            return Area.UNKNOWN, score
+        threshold, margin = rule.score_threshold, rule.margin
+    if score < threshold or score - second < margin:
         return Area.UNKNOWN, score
     return area, score
 
 
 def segment(observations: list[Observation], duration: int, recipe: Recipe) -> list[Interval]:
     observations = sorted({o.atMs: o for o in observations if o.atMs < duration}.values(), key=lambda o: o.atMs)
+    if recipe.decision is not None:
+        observations = smooth_observations(observations, duration, recipe.decision)
     runs = []
     for observation in observations:
         area, _ = winner(observation, recipe)
@@ -81,3 +89,50 @@ def refinement_times(intervals: list[Interval], duration: int, recipe: Recipe, e
     remaining = max(0, recipe.max_frames-len(existing))
     return sorted(ordered[:remaining]), len(ordered) > remaining
 
+
+
+def smooth_observations(observations, duration, policy):
+    """Elapsed-time weighting, with hard barriers for explicit unknowns and missing data.
+
+    Centered offline windows do not smear across unknown observations. A majority
+    of observed time must support the averaged winner, so one high-score outlier
+    cannot decide the entire window. Original embeddings/timestamps are retained.
+    """
+    ordered = sorted(observations, key=lambda o: o.atMs)
+    if not ordered: return []
+    def top(o):
+        return max(o.scores, key=o.scores.get) if o.scores else Area.UNKNOWN
+    groups, current, output = [], [], []
+    for i, observation in enumerate(ordered):
+        if i and observation.atMs - ordered[i-1].atMs > policy.max_gap_ms:
+            if current: groups.append(current); current = []
+            output.append(Observation(atMs=ordered[i-1].atMs+policy.max_gap_ms,
+                                      scores={Area.UNKNOWN: 1.0}))
+        if top(observation) == Area.UNKNOWN:
+            if current: groups.append(current); current = []
+            output.append(observation)
+        else:
+            current.append(observation)
+    if current: groups.append(current)
+    # End each sample's support at the next original observation or the gap cap.
+    ends = {o.atMs: min(duration, o.atMs+policy.max_gap_ms,
+                       ordered[i+1].atMs if i+1<len(ordered) else duration)
+            for i,o in enumerate(ordered)}
+    for group in groups:
+        for observation in group:
+            if not policy.smoothing_ms:
+                output.append(observation); continue
+            lo = observation.atMs-policy.smoothing_ms/2
+            hi = observation.atMs+policy.smoothing_ms/2
+            weighted = [(o, max(0, min(ends[o.atMs], hi)-max(o.atMs, lo))) for o in group]
+            total = sum(weight for _,weight in weighted)
+            if not total: output.append(observation); continue
+            scores = {area: sum(o.scores.get(area,0)*weight for o,weight in weighted)/total
+                      for area in Area}
+            area = max(scores, key=scores.get)
+            support = sum(weight for o,weight in weighted if top(o)==area)/total
+            output.append(observation.model_copy(update={"scores": scores if support >= policy.minimum_support
+                                                         else {Area.UNKNOWN: 1.0}}))
+    if duration-ordered[-1].atMs > policy.max_gap_ms:
+        output.append(Observation(atMs=ordered[-1].atMs+policy.max_gap_ms, scores={Area.UNKNOWN:1.0}))
+    return sorted(output, key=lambda o:o.atMs)

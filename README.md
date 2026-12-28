@@ -67,3 +67,7 @@ Dataset entries include id, propertyId, split, checksum, evaluationAuthorized, a
 ## Licensing
 
 Project-owned code: Apache-2.0. Model weights, FFmpeg builds and sample data have separate terms. No customer footage or training dataset is distributed. See `MODEL_NOTICES.md`.
+
+## Decision calibration
+
+Use the [calibration workflow](docs/CALIBRATION.md) to collect private frame scores, fit per-room acceptance rules, evaluate opt-in temporal smoothing, and measure property-separated errors. Development reports never authorize automatic publication. Existing recipes and their identities remain compatible.

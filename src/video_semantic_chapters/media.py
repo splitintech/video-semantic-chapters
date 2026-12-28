@@ -12,7 +12,30 @@ from pathlib import Path
 
 
 class AnalysisError(RuntimeError):
-    pass
+    def __init__(self, code, diagnostic=None, metrics=None):
+        super().__init__(code)
+        self.diagnostic = diagnostic
+        self.metrics = metrics or {}
+
+
+def sanitize_decoder_text(value):
+    value = re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]', '', value)
+    value = re.sub(r'(?i)authorization\s*[:=]\s*(?:bearer\s+|basic\s+)?[^\s,;]+', '[redacted]', value)
+    value = re.sub(r'(?i)(authorization|bearer|apikey|api_key|token|secret|password)\s*[:=]?\s*[^\s,;]+', '[redacted]', value)
+    value = re.sub(r'https?://[^\s]+', '[url]', value)
+    value = re.sub(r'(?<![\w])(?:[A-Za-z]:[\\/]|/)[^\s\"\']+', '[path]', value)
+    value = re.sub(r'[A-Za-z0-9_-]{32,}(?:\.[A-Za-z0-9_-]+)*', '[identifier]', value)
+    return ''.join(c for c in value if c in '\n\t' or (ord(c)>=32 and ord(c)!=127))
+
+
+from functools import lru_cache
+@lru_cache(maxsize=2)
+def decoder_version(tool):
+    try:
+        return subprocess.check_output([tool, '-version'], timeout=5, stderr=subprocess.DEVNULL).decode(errors='replace').splitlines()[0][:160]
+    except (OSError, subprocess.SubprocessError):
+        return 'unavailable'
+
 
 
 def checksum(path: Path) -> str:
@@ -23,30 +46,53 @@ def checksum(path: Path) -> str:
     return digest.hexdigest()
 
 
-def run(command: list[str], timeout: float, cancel: threading.Event) -> tuple[bytes, bytes]:
-    # Disk-backed diagnostic streams prevent untrusted FFmpeg output filling RAM.
+def run(command: list[str], timeout: float, cancel: threading.Event, stage='probe') -> tuple[bytes, bytes]:
+    started = time.monotonic()
     with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
         process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=out, stderr=err,
                                    start_new_session=True)
-        deadline = time.monotonic() + timeout
+        code = None
         try:
             while process.poll() is None:
-                if cancel.wait(0.05):
-                    raise AnalysisError("analysis_cancelled")
-                if time.monotonic() > deadline:
-                    raise AnalysisError("decoder_timeout")
-                if out.tell() + err.tell() > 8 * 1024 * 1024:
-                    raise AnalysisError("decoder_output_limit")
-            out.seek(0); err.seek(0)
-            stdout, stderr = out.read(8*1024*1024), err.read(8*1024*1024)
-            if process.returncode:
-                raise AnalysisError("media_decode_failed")
-            return stdout, stderr
+                if cancel.wait(.05): code = 'analysis_cancelled'; break
+                if time.monotonic()-started > timeout: code = 'decoder_timeout'; break
+                if os.fstat(out.fileno()).st_size + os.fstat(err.fileno()).st_size > 8*1024*1024:
+                    code = 'decoder_output_limit'; break
         finally:
             if process.poll() is None:
                 import signal
-                os.killpg(process.pid, signal.SIGKILL)
-                process.wait()
+                try: os.killpg(process.pid, signal.SIGKILL)
+                except ProcessLookupError: pass
+                process.wait(timeout=5)
+        if os.fstat(out.fileno()).st_size + os.fstat(err.fileno()).st_size > 8*1024*1024:
+            code = code or 'decoder_output_limit'
+        out.seek(0); err.seek(0)
+        stdout = out.read(8*1024*1024)
+        stderr_size = os.fstat(err.fileno()).st_size
+        if code or process.returncode:
+            err.seek(0)
+            raw = err.read(8*1024*1024).decode(errors='replace')
+            category = code or ('decoder_configuration_invalid' if 'Error while parsing expression' in raw else
+                'decoder_resource_exhausted' if any(t in raw.lower() for t in ['pthread_create failed','resource temporarily unavailable','cannot allocate memory']) else
+                'invalid_media' if 'Invalid data found when processing input' in raw else 'media_decode_failed')
+            raw = re.sub(r"expression '[^']{256,}'", "expression '[selection-expression]'", raw)
+            safe = sanitize_decoder_text(raw)
+            tail = safe.encode()[-2048:].decode(errors='ignore')
+            while len(json.dumps(tail, ensure_ascii=False).encode()) > 3000:
+                tail = tail[128:]
+            while len(json.dumps(tail, ensure_ascii=False).encode()) > 3000:
+                tail = tail[128:]
+            from .contracts import DecoderDiagnostic
+            tool = Path(command[0]).name
+            if tool not in {'ffmpeg', 'ffprobe'}:
+                raise AnalysisError(code or 'media_decode_failed')
+            diagnostic = DecoderDiagnostic(stage=stage, code=category, tool=tool,
+                toolVersion=decoder_version(tool), exitCode=process.returncode,
+                signal=-process.returncode if process.returncode and process.returncode<0 else None,
+                elapsedMs=round((time.monotonic()-started)*1000), stderrTail=tail,
+                truncated=stderr_size>8*1024*1024 or len(safe.encode())>2048).model_dump(mode='json')
+            raise AnalysisError(code or 'media_decode_failed', diagnostic)
+        return stdout, err.read(8*1024*1024)
 
 
 def probe(path: Path, expected_duration: int, cancel: threading.Event) -> dict:
@@ -64,21 +110,33 @@ def probe(path: Path, expected_duration: int, cancel: threading.Event) -> dict:
     return info
 
 
-def frames(path: Path, requested: list[int], workspace: Path, cancel: threading.Event):
+def frames(path: Path, requested: list[int], workspace: Path, cancel: threading.Event, stage='coarse_frames'):
     """Select actual decoded PTS nearest at/after requested times; never invent PTS."""
     from PIL import Image
     if not requested:
         return
     # One bounded decode per pass. The select expression emits the first actual
     # frame in each requested interval, preserving VFR timing through showinfo.
-    expression = "+".join(f"gte(t,{t/1000:.3f})*lt(prev_selected_t,{t/1000:.3f})" for t in requested)
-    expression = f"isnan(prev_selected_t)+({expression})"
+    terms = [f"gte(t,{t/1000:.3f})*lt(prev_selected_t,{t/1000:.3f})" for t in requested]
+    # FFmpeg's expression evaluator has bounded recursive tree traversal. A flat
+    # sum produces a left-deep tree that fails on dense refinement requests.
+    def balanced(items):
+        if len(items)==1: return items[0]
+        middle=len(items)//2
+        return f"({balanced(items[:middle])}+{balanced(items[middle:])})"
+    expression = f"isnan(prev_selected_t)+{balanced(terms)}"
+    with tempfile.TemporaryDirectory(prefix='frames-', dir=workspace) as frame_directory:
+        yield from _extract_frames(path, requested, Path(frame_directory), cancel, stage, expression)
+
+
+def _extract_frames(path, requested, workspace, cancel, stage, expression):
+    from PIL import Image
     pattern = str(workspace / "frame-%05d.jpg")
     _, log = run(["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "info", "-xerror",
                   "-protocol_whitelist", "file,pipe", "-threads", "2", "-i", str(path.resolve()),
                   "-an", "-sn", "-dn", "-vf",
                   f"setpts=PTS-STARTPTS,select='{expression}',scale=768:768:force_original_aspect_ratio=decrease,showinfo",
-                  "-fps_mode", "vfr", "-frames:v", str(len(requested)+1), "-q:v", "3", pattern], 180, cancel)
+                  "-fps_mode", "vfr", "-frames:v", str(len(requested)+1), "-q:v", "3", pattern], 180, cancel, stage=stage)
     timestamps = [round(float(t) * 1000) for t in re.findall(rb"\bn:\s*\d+.*?pts_time:([\d.eE+-]+)", log)]
     files = sorted(workspace.glob("frame-*.jpg"))
     if len(files) != len(timestamps):
