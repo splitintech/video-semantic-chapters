@@ -1,19 +1,36 @@
-"""Run both classifiers, alone and with object evidence, using explicit model locks."""
+"""Run a fixed classifier comparison and optional separate revisit experiments."""
 import argparse
 import json
 from pathlib import Path
-from video_semantic_chapters.benchmark import run_dataset
-from video_semantic_chapters.contracts import Recipe, ModelSpec
-parser=argparse.ArgumentParser();parser.add_argument('dataset');parser.add_argument('--siglip',required=True)
-parser.add_argument('--places',required=True);parser.add_argument('--objects',required=True);parser.add_argument('--embeddings')
-parser.add_argument('--output',required=True);parser.add_argument('--device',default='cpu');args=parser.parse_args()
-read=lambda name:json.loads(Path(name).read_text())
-models={name:ModelSpec.model_validate(read(getattr(args,name))) for name in ('siglip','places','objects')}
-for name in ('siglip','places'):
-    for objects in (False,True):
-        selected=[models[name]]+([models['objects']] if objects else [])
-        suffix='-objects' if objects else '-alone'
-        run_dataset(read(args.dataset),Recipe(models=selected).model_dump(mode='json'),Path(args.output)/(name+suffix),args.device)
-        if args.embeddings:
-            run_dataset(read(args.dataset),Recipe(models=selected+[ModelSpec.model_validate(read(args.embeddings))]).model_dump(mode='json'),
-                        Path(args.output)/(name+suffix+'-identity'),args.device)
+
+from video_semantic_chapters.benchmark import comparison_recipes, run_matrix
+from video_semantic_chapters.contracts import ModelSpec
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('dataset', nargs='?')
+    parser.add_argument('--siglip', type=Path, required=True)
+    parser.add_argument('--places', type=Path, required=True)
+    parser.add_argument('--objects', type=Path, required=True)
+    parser.add_argument('--embeddings', type=Path)
+    parser.add_argument('--output', type=Path)
+    parser.add_argument('--device', default='cpu')
+    parser.add_argument('--recipes-only', action='store_true', help='List recipe hashes before freezing thresholds')
+    args = parser.parse_args()
+    models = [ModelSpec.model_validate_json(path.read_text()) if path else None
+              for path in (args.siglip, args.places, args.objects, args.embeddings)]
+    if args.recipes_only:
+        recipes, revisit = comparison_recipes(*models)
+        result = {'classifierComparison': {name: recipe.identity for name, recipe in recipes.items()},
+                  'separateRevisitRuns': {name: recipe.identity for name, recipe in revisit.items()}}
+    else:
+        if not args.dataset or not args.output:
+            parser.error('dataset and --output are required for a matrix run')
+        dataset = json.loads(Path(args.dataset).read_text())
+        result = run_matrix(dataset, args.output, *models, device=args.device)
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == '__main__':
+    main()

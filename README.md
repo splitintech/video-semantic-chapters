@@ -26,7 +26,7 @@ Python API, CLI and optional Modal/Daytona execution adapters. No hosted AI API 
 
 **Release candidate: models and cloud deployments are not yet qualified.** Synthetic tests prove software behavior, not room-recognition accuracy. Automatic publication belongs to a separately qualified application policy.
 
-## Install
+## Install from source
 
 Python 3.10+ and FFmpeg/ffprobe on PATH:
 
@@ -37,6 +37,8 @@ pip install -e '.[vision,test]'
 pytest
 video-semantic-chapters --help
 ```
+
+For a local wheel or source distribution, install `.[build]` and run `python scripts/release-artifacts.py --output fresh-release`. Install either generated file with `python -m pip install /path/to/artifact`. Install the `vision` extra for inference. Version 0.2.0 is available from source.
 
 Run one file:
 
@@ -58,11 +60,12 @@ The runtime speaks a scoped control-plane protocol; `JobStore`, `ArtifactStore`,
 ## Evaluation
 
 ```sh
-video-semantic-chapters evaluate private-data/dataset.json artifacts/predictions private-data/thresholds.json
+video-semantic-chapters freeze-dataset private-data/dataset.json --thresholds-by-recipe private-data/policies.json --output private-data/frozen.json
+video-semantic-chapters evaluate private-data/frozen.json artifacts/predictions private-data/thresholds.json
 video-semantic-chapters benchmark artifacts/recipe-reports.json
 ```
 
-Dataset entries include id, propertyId, split, checksum, evaluationAuthorized, and areas with areaType/startMs/endMs/boundaryRangeMs/recognizable/secondReviewer/ambiguous. Group all clips of a property in one split. Missing predictions remain failures. Only held-out test data counts toward qualification; development data is for tuning. See `docs/QUALIFICATION.md`.
+Group all clips of a property in one split. Use development data to choose recipe score thresholds and freeze those values before running the held-out test data. Missing predictions remain failures. See [the annotation contract](docs/ANNOTATION.md) and [the qualification guide](docs/QUALIFICATION.md).
 
 ## Licensing
 

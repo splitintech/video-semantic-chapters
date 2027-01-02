@@ -8,8 +8,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 import httpx
 from .contracts import AnalysisRequest
-from .engine import analyze
-from .media import AnalysisError, check_space
+from .media import AnalysisError
 
 
 class ControlClient:
@@ -127,20 +126,34 @@ def run_attempt(envelope: dict, model_cache: dict | None = None):
                 cache.clear()
                 cache[key] = InferenceProcess(request.recipe, os.getenv("CHAPTER_DEVICE", "cpu"))
             if cancel.is_set(): raise AnalysisError("lease_lost")
-            metrics['modelStartupSeconds'] = getattr(cache[key], 'startup_seconds', None)
-            result = cache[key].analyze(path, request, cancel, started + 1200)
+            resident = cache[key]
+            already_warm = resident.ready
+            try:
+                result = resident.analyze(path, request, cancel, started + 1200)
+            finally:
+                metrics['modelStartupSeconds'] = 0.0 if already_warm else resident.startup_seconds
             if cancel.is_set(): raise AnalysisError("lease_lost")
+            if (result.inputId, result.outputRevision, result.checksum, result.durationMs, result.configHash) != (
+                request.inputId, request.outputRevision, request.checksum, request.durationMs, key
+            ):
+                raise AnalysisError("worker_result_mismatch")
             artifacts.write_diagnostics({**result.executionMetrics, **metrics, "analyzedFrames": result.analyzedFrames})
-            client.call("complete", {**body, "result": result.model_dump(mode="json")})
-            return {"status": "completed"}
+            acknowledgement = client.call("complete", {**body, "result": result.model_dump(mode="json")})
+            # The control plane may close a stale or cancelled attempt with a null response.
+            accepted = isinstance(acknowledgement, dict) and acknowledgement.get("completed") is True
+            return {"status": "completed" if accepted else "completion_abstained"}
     except Exception as error:
+        done.set()
         for resident in cache.values():
             try: resident.close()
             except Exception: pass  # Preserve the original processing error.
         cache.clear()
         code = str(error) if isinstance(error, AnalysisError) else "worker_failure"
         if len(code) > 100 or not code.replace("_", "").isalnum(): code = "worker_failure"
-        retryable = isinstance(error, (httpx.TransportError, httpx.HTTPStatusError)) or code in {"worker_failure", "insufficient_disk"}
+        retryable = not cancel.is_set() and (
+            isinstance(error, (httpx.TransportError, httpx.HTTPStatusError))
+            or code in {"worker_failure", "insufficient_disk", "inference_process_exited", "inference_cancelled_or_timeout"}
+        )
         from .contracts import AttemptMetrics
         metrics.update(getattr(error, 'metrics', {}))
         metrics['elapsedSeconds'] = time.monotonic()-started
@@ -152,9 +165,11 @@ def run_attempt(envelope: dict, model_cache: dict | None = None):
                 'diagnostic':getattr(error,'diagnostic',None), 'metrics':metrics}), flush=True)
         raise AnalysisError(code, getattr(error, "diagnostic", None)) from None
     finally:
-        if cancel.is_set() or model_cache is None:
-            for resident in cache.values(): resident.close()
-            cache.clear()
         done.set()
-        if thread: thread.join(timeout=31)
-        client.close()
+        try:
+            if cancel.is_set() or model_cache is None:
+                for resident in cache.values(): resident.close()
+                cache.clear()
+        finally:
+            if thread: thread.join(timeout=31)
+            client.close()

@@ -69,3 +69,30 @@ def test_active_recovered_execution_is_not_cancelled():
         def recover(self,a):return {'sandboxId':'s'}
         def cancel(self,e):raise AssertionError('active work cancelled')
     assert not dispatch_once(Store(),Provider(),'daytona',cleanup_only=True)
+
+
+def test_restart_preserves_first_provider_receipt_and_rejects_conflicts(tmp_path):
+    from video_semantic_chapters.dispatch_journal import DispatchJournal
+
+    path = tmp_path / "dispatch.sqlite"
+    attempt = {"attemptId": "revision-2-attempt-1"}
+    receipt = {"callId": "x", "region": "r"}
+    journal = DispatchJournal(path)
+    journal.save(attempt, "modal", receipt)
+    journal.close()
+    recovered = DispatchJournal(path)
+    try:
+        recovered.save(attempt, "modal", dict(reversed(list(receipt.items()))))
+        with pytest.raises(ValueError, match="conflicting_dispatch_receipt"):
+            recovered.save(attempt, "daytona", {"sandboxId": "y"})
+        with pytest.raises(ValueError, match="conflicting_dispatch_receipt"):
+            recovered.save(attempt, "modal", {"callId": "y"})
+        events = []
+        class Store:
+            def dispatched(self, job, execution):
+                events.append((job, execution))
+        recovered.flush(Store())
+        recovered.flush(Store())
+        assert events == [(attempt, receipt)]
+    finally:
+        recovered.close()

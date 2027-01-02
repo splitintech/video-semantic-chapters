@@ -12,10 +12,18 @@ The broader rights-cleared annotated dataset, provider accounts, physical device
 
 ## Executable comparisons and release evidence
 
-Prepare a complete local Places365 mapping with `scripts/prepare-places365.py` using the official category index, trusted weights, and immutable upstream commit. Review its mapping/license before benchmarking. `scripts/benchmark-matrix.py` runs SigLIP2 and Places365 alone and with the same object-evidence adapter, with an optional independent embedding comparison.
+Prepare a complete local Places365 mapping with `scripts/prepare-places365.py` using the official category index, trusted weights, and immutable upstream commit. Review its mapping and license before benchmarking. Run `scripts/benchmark-matrix.py --recipes-only` with the SigLIP2, Places365 and Grounding DINO locks to get the four recipe hashes before freezing per-category score thresholds. Then run the matrix against the frozen manifest. The four recipe runs share one held-out workload hash; model startup failures and failed inputs are retained. An optional `--embeddings` DINOv2 lock adds four paired runs under `revisit/`. With reviewed `physicalRoomId` annotations, use `evaluate --revisit` for both sides to report same-room precision, recall and abstentions separately. Keep room numbering human-approved.
 
 The analysis records sampled peak process memory, sampled workspace bytes, and GPU memory where `nvidia-smi` is available. Missing GPU measurements remain null. Sampling is supporting evidence, not an operating-system hard resource limit. Evaluation reports include property-cluster uncertainty intervals, per-category intervals, boundary errors, and measured correction time.
 
 `video-semantic-chapters qualification-report quality.json attempts.json --model-count N` combines quality with all reconciled provider attempts. Include failed attempts, cold starts and downloads in actual provider charges. Timestamps are epoch seconds; `readyAt` is playback readiness, not queue claim time. Missing billing prevents selection; a video with no successful completion cannot silently disappear from the turnaround gate. Region/image identity must be recorded per attempt. Run the same frozen workload on each provider and preserve separate reports.
+
+### Provider attempt records
+
+Supply one report per provider, region, image, SDK version and resource configuration. Use unique `attemptId` and `executionId` values, `inputId`, `checksum`, `outputRevision`, `durationMs`, the frozen `configHash`, and the original playback `readyAt` across retries. Each attempt records `submittedAt`, `finishedAt`, terminal `state`, `actualUsd`, a billing export reference in `billingRef`, `coldStart` and `cleanupConfirmed`. Record `imageDigest` as a full SHA-256 OCI digest and `resources` as an object. Use the same `burstId` for a burst of distinct inputs made ready within one second.
+
+The report counts each video's earliest completion once. Failed attempts and duplicate completions still incur their recorded charges. A partial bill has a known subtotal and leaves the final cost empty. Deployment identity changes require separate reports. Missing evidence leaves the corresponding provider gate open.
+
+For provider selection, pass both reports to `video-semantic-chapters benchmark reports.json`. Each must match the held-out input IDs, immutable revisions, durations and checksums in the quality report. The reports must each cover cold and warm work, recovery from a failed attempt, cleanup, a completed burst of at least 20 and 100 distinct videos made ready and finished within a rolling 24-hour window. The existing quality, cost and turnaround thresholds then determine which measured candidates qualify.
 
 No report in this package claims current model quality, real-device acceptance, provider qualification, or production backfill completion.

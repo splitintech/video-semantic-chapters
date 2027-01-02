@@ -52,12 +52,21 @@ class InferenceProcess:
             child.close()
 
     def receive(self, cancel, deadline):
-        while not self.connection.poll(.1):
+        while True:
             if cancel.is_set() or time.monotonic() >= deadline:
                 self.close()
                 raise AnalysisError('inference_cancelled_or_timeout')
-            if not self.process.is_alive(): raise AnalysisError('inference_process_exited')
-        result = self.connection.recv()
+            try:
+                if self.connection.poll(.1):
+                    result = self.connection.recv()
+                    break
+            except (EOFError, OSError) as error:
+                raise AnalysisError('inference_process_exited') from error
+            if not self.process.is_alive():
+                raise AnalysisError('inference_process_exited')
+        if cancel.is_set() or time.monotonic() >= deadline:
+            self.close()
+            raise AnalysisError('inference_cancelled_or_timeout')
         if 'error' in result: raise AnalysisError(result['error'], result.get('diagnostic'), result.get('metrics'))
         return result
 
@@ -68,7 +77,13 @@ class InferenceProcess:
 
     def analyze(self, path, request, cancel, deadline):
         self.warm(cancel, deadline)
-        self.connection.send({'path': str(path), 'request': request.model_dump(mode='json')})
+        if cancel.is_set() or time.monotonic() >= deadline:
+            self.close()
+            raise AnalysisError('inference_cancelled_or_timeout')
+        try:
+            self.connection.send({'path': str(path), 'request': request.model_dump(mode='json')})
+        except (EOFError, OSError) as error:
+            raise AnalysisError('inference_process_exited') from error
         return AnalysisResult.model_validate(self.receive(cancel, deadline)['result'])
 
     def close(self):
@@ -88,7 +103,7 @@ class InferenceProcess:
                     self.connection.send(None)
                 except (BrokenPipeError, EOFError, OSError):
                     pass
-                self.process.join(timeout=1)
+                self.process.join(timeout=2)
                 if self.process.is_alive():
                     self.process.terminate()
                     self.process.join(timeout=1)

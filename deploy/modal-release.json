@@ -5,5 +5,5 @@
   "ffmpegVersion": "7:5.1.9-0+deb12u1",
   "recipePath": "examples/siglip2.recipe.json",
   "dependencyLockSha256": "884558c06d76c75fe3f522f11742c746942a065c279d12c276b5dfaeb6f31e78",
-  "engineHash": "f9ae01556908037d9d90224e7e677293c1fdea51be9bf0614f7f3b47f44e365a"
+  "engineHash": "eae6f0c58dd306b8e9d81d27a81bc8ca9bb3843f0f90866bd966153e88f5af2e"
 }
