@@ -6,6 +6,7 @@ import json
 import math
 from collections import defaultdict
 from .contracts import AnalysisResult, Area
+from .measurement import workload_hash
 
 
 def dataset_hash(dataset: dict) -> str:
@@ -142,7 +143,9 @@ def evaluate(dataset: dict, predictions: dict[str, AnalysisResult], thresholds: 
                 samples[key].append(divide(sum(p.get(numerator,0) for p in picked),sum(p[denominator] for p in picked)))
         return {key:[sorted(values)[25],sorted(values)[974]] for key,values in samples.items()}
     for prop in properties.values(): prop['withinTwoSeconds']=prop['covered']
-    return {"schemaVersion": 1, "datasetHash": fingerprint, "configHash": next(iter(configs), None), "thresholds": thresholds, "gates": gates, "qualified": all(gates.values()),
+    return {"schemaVersion": 1, "datasetHash": fingerprint,
+            "workloadHash": workload_hash([dict(row, inputId=row["id"]) for row in test]) if test else None,
+            "configHash": next(iter(configs), None), "thresholds": thresholds, "gates": gates, "qualified": all(gates.values()),
             "qualifiedCategories": qualified, "precision": precision, "boundaryAccuracy": boundaries,
             "boundaryErrorsMs": sorted(boundary_errors),
             "humanCorrectionSeconds": {"total":sum(correction_seconds),"measuredVideos":len(correction_seconds)},
@@ -152,14 +155,32 @@ def evaluate(dataset: dict, predictions: dict[str, AnalysisResult], thresholds: 
 
 
 def select_recipe(reports: list[dict]) -> dict | None:
-    def valid(report):
-        return (isinstance(report,dict) and report.get("quality",{}).get("qualified") is True
-                and report.get("billingReconciled") is True
-                and report.get("configHash")==report.get("quality",{}).get("configHash")
-                and all(type(report.get(k)) in (int,float) and math.isfinite(report[k]) and report[k]>=0
-                        for k in ("p95TurnaroundSeconds","costPerFiveMinutesUsd","modelCount"))
-                and report["modelCount"]>=1 and report["p95TurnaroundSeconds"]<=3600 and report["costPerFiveMinutesUsd"]<=.10)
-    passing = [r for r in reports if valid(r)]
+    paired = defaultdict(set)
+    candidates = []
+    for report in reports:
+        if not isinstance(report, dict) or report.get("providerEvidenceComplete") is not True:
+            continue
+        quality = report.get("quality")
+        if not isinstance(quality, dict) or not quality.get("datasetHash"):
+            continue
+        workload = report.get("workloadHash")
+        recipe = report.get("configHash")
+        provider = report.get("provider")
+        if (not workload or workload != quality.get("workloadHash") or not recipe
+            or recipe != quality.get("configHash") or provider not in {"modal", "daytona"}):
+            continue
+        if not (report.get("billingReconciled") is True and type(report.get("modelCount")) is int
+                and report["modelCount"] >= 1 and all(type(report.get(key)) in (int, float)
+                and math.isfinite(report[key]) and report[key] >= 0
+                for key in ("p95TurnaroundSeconds", "costPerFiveMinutesUsd"))):
+            continue
+        identity = (quality["datasetHash"], workload, recipe, report["modelCount"])
+        paired[identity].add(provider)
+        if quality.get("qualified") is True and report["p95TurnaroundSeconds"] <= 3600 and report["costPerFiveMinutesUsd"] <= .10:
+            candidates.append((identity, report))
+    passing = [report for identity, report in candidates if paired[identity] == {"modal", "daytona"}]
+    if len({(report["quality"]["datasetHash"], report["workloadHash"]) for report in passing}) > 1:
+        raise ValueError("incomparable_frozen_workloads")
     if not passing: return None
     cheapest = min(r["costPerFiveMinutesUsd"] for r in passing)
     return min((r for r in passing if r["costPerFiveMinutesUsd"] <= cheapest*1.1),

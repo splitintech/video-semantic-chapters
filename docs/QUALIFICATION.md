@@ -18,4 +18,12 @@ The analysis records sampled peak process memory, sampled workspace bytes, and G
 
 `video-semantic-chapters qualification-report quality.json attempts.json --model-count N` combines quality with all reconciled provider attempts. Include failed attempts, cold starts and downloads in actual provider charges. Timestamps are epoch seconds; `readyAt` is playback readiness, not queue claim time. Missing billing prevents selection; a video with no successful completion cannot silently disappear from the turnaround gate. Region/image identity must be recorded per attempt. Run the same frozen workload on each provider and preserve separate reports.
 
+### Provider attempt records
+
+Supply one report per provider, region, image, SDK version and resource configuration. Use unique `attemptId` and `executionId` values, `inputId`, `checksum`, `outputRevision`, `durationMs`, the frozen `configHash`, and the original playback `readyAt` across retries. Each attempt records `submittedAt`, `finishedAt`, terminal `state`, `actualUsd`, a billing export reference in `billingRef`, `coldStart` and `cleanupConfirmed`. Record `imageDigest` as a full SHA-256 OCI digest and `resources` as an object. Use the same `burstId` for a burst of distinct inputs made ready within one second.
+
+The report counts each video's earliest completion once. Failed attempts and duplicate completions still incur their recorded charges. A partial bill has a known subtotal and leaves the final cost empty. Deployment identity changes require separate reports. Missing evidence leaves the corresponding provider gate open.
+
+For provider selection, pass both reports to `video-semantic-chapters benchmark reports.json`. Each must match the held-out input IDs, immutable revisions, durations and checksums in the quality report. The reports must each cover cold and warm work, recovery from a failed attempt, cleanup, a completed burst of at least 20 and 100 distinct videos made ready and finished within a rolling 24-hour window. The existing quality, cost and turnaround thresholds then determine which measured candidates qualify.
+
 No report in this package claims current model quality, real-device acceptance, provider qualification, or production backfill completion.
