@@ -12,7 +12,7 @@ The broader rights-cleared annotated dataset, provider accounts, physical device
 
 ## Executable comparisons and release evidence
 
-Prepare a complete local Places365 mapping with `scripts/prepare-places365.py` using the official category index, trusted weights, and immutable upstream commit. Review its mapping/license before benchmarking. `scripts/benchmark-matrix.py` runs SigLIP2 and Places365 alone and with the same object-evidence adapter, with an optional independent embedding comparison.
+Prepare a complete local Places365 mapping with `scripts/prepare-places365.py` using the official category index, trusted weights, and immutable upstream commit. Review its mapping and license before benchmarking. Run `scripts/benchmark-matrix.py --recipes-only` with the SigLIP2, Places365 and Grounding DINO locks to get the four recipe hashes before freezing per-category score thresholds. Then run the matrix against the frozen manifest. The four recipe runs share one held-out workload hash; model startup failures and failed inputs are retained. An optional `--embeddings` DINOv2 lock adds four paired runs under `revisit/`. With reviewed `physicalRoomId` annotations, use `evaluate --revisit` for both sides to report same-room precision, recall and abstentions separately. Keep room numbering human-approved.
 
 The analysis records sampled peak process memory, sampled workspace bytes, and GPU memory where `nvidia-smi` is available. Missing GPU measurements remain null. Sampling is supporting evidence, not an operating-system hard resource limit. Evaluation reports include property-cluster uncertainty intervals, per-category intervals, boundary errors, and measured correction time.
 

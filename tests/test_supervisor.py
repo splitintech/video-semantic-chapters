@@ -85,3 +85,23 @@ def test_structured_failure_survives_child_boundary():
         assert caught.value.diagnostic['stage']=='refinement_frames'
         assert caught.value.metrics['analyzedFrames']==92
     finally: worker.close()
+
+
+def exiting_worker(connection, recipe, device):
+    connection.send({'ready': True, 'modelStartupSeconds': 0.1})
+    connection.recv()
+    connection.close()
+
+
+def test_worker_loss_after_warmup_is_classified_when_pipe_is_readable():
+    from pathlib import Path
+    from video_semantic_chapters.contracts import AnalysisRequest
+
+    recipe = Recipe()
+    resident = InferenceProcess(recipe, target=exiting_worker)
+    request = AnalysisRequest(inputId='input', outputRevision='revision', checksum='a'*64, durationMs=1000, recipe=recipe)
+    try:
+        with pytest.raises(AnalysisError, match='inference_process_exited'):
+            resident.analyze(Path('unused'), request, threading.Event(), time.monotonic()+10)
+    finally:
+        resident.close()

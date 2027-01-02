@@ -28,3 +28,4 @@ testpaths = ["tests"]
 
 [tool.hatch.build.targets.sdist]
 include = ["/src", "/tests", "/scripts", "/deploy", "/docs", "/examples", "/pyproject.toml", "/requirements-linux.lock", "/README.md", "/LICENSE", "/MODEL_NOTICES.md", "/SECURITY.md", "/CONTRIBUTING.md", "/CHANGELOG.md", "/Dockerfile"]
+exclude = ["/scripts/semantic-chapters/calibration", "/scripts/semantic-chapters/evidence"]

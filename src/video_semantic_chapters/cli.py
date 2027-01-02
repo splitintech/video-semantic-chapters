@@ -18,12 +18,14 @@ def main():
     validate = sub.add_parser("validate"); validate.add_argument("result")
     evaluate = sub.add_parser("evaluate")
     evaluate.add_argument("dataset"); evaluate.add_argument("predictions"); evaluate.add_argument("thresholds")
+    evaluate.add_argument("--revisit", action="store_true", help="Report separately reviewed physical-room pair evidence")
     benchmark = sub.add_parser("benchmark"); benchmark.add_argument("reports", nargs="?")
     benchmark.add_argument("--dataset"); benchmark.add_argument("--recipe"); benchmark.add_argument("--output"); benchmark.add_argument("--device", default="cpu")
     sub.add_parser("worker")
     dispatch = sub.add_parser("dispatch"); dispatch.add_argument('--cleanup-only', action='store_true')
     measure = sub.add_parser("qualification-report"); measure.add_argument("quality"); measure.add_argument("attempts"); measure.add_argument("--model-count",type=int,required=True)
     freeze = sub.add_parser("freeze-dataset"); freeze.add_argument("dataset"); freeze.add_argument("--output", required=True)
+    freeze.add_argument("--thresholds-by-recipe", help="JSON mapping recipe hashes to per-category thresholds")
     schema = sub.add_parser("schema"); schema.add_argument("--output", required=True)
     calibrate_parser = sub.add_parser("calibrate")
     calibrate_parser.add_argument("dataset"); calibrate_parser.add_argument("--recipe", required=True)
@@ -75,8 +77,13 @@ def main():
         AnalysisResult.model_validate(read(args.result)); print("valid")
     elif args.command == "evaluate":
         from .evaluation import evaluate
-        predictions = {p.stem: AnalysisResult.model_validate_json(p.read_text()) for p in Path(args.predictions).glob("*.json") if p.name != "execution-report.json"}
-        print(json.dumps(evaluate(read(args.dataset), predictions, read(args.thresholds)), indent=2))
+        directory = Path(args.predictions)
+        report_path = directory / "execution-report.json"
+        execution = read(report_path) if report_path.is_file() else None
+        if execution is not None and "heldOutWorkloadHash" not in execution:
+            execution = None  # Legacy execution reports have no workload binding.
+        predictions = {p.stem: AnalysisResult.model_validate_json(p.read_text()) for p in directory.glob("*.json") if p != report_path}
+        print(json.dumps(evaluate(read(args.dataset), predictions, read(args.thresholds), execution, revisit=args.revisit), indent=2))
     elif args.command == "benchmark":
         if args.dataset:
             if not args.recipe or not args.output: parser.error("--dataset requires --recipe and --output")
@@ -103,7 +110,11 @@ def main():
         print(json.dumps(qualification_report(read(args.quality),read(args.attempts),args.model_count),indent=2))
     elif args.command == "freeze-dataset":
         from .evaluation import freeze_dataset
-        Path(args.output).write_text(json.dumps(freeze_dataset(read(args.dataset)), indent=2)+"\n")
+        policies = read(args.thresholds_by_recipe) if args.thresholds_by_recipe else None
+        dataset = freeze_dataset(read(args.dataset), policies)
+        with open(args.output, "x", opener=lambda path, flags: os.open(path, flags, 0o600)) as output:
+            json.dump(dataset, output, indent=2)
+            output.write("\n")
     elif args.command == "schema":
         Path(args.output).write_text(json.dumps(AnalysisResult.model_json_schema(), indent=2)+"\n")
 
