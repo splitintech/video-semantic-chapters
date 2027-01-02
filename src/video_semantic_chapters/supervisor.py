@@ -103,7 +103,7 @@ class InferenceProcess:
                     self.connection.send(None)
                 except (BrokenPipeError, EOFError, OSError):
                     pass
-                self.process.join(timeout=1)
+                self.process.join(timeout=2)
                 if self.process.is_alive():
                     self.process.terminate()
                     self.process.join(timeout=1)
