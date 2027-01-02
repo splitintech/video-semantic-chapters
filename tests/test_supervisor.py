@@ -105,3 +105,36 @@ def test_worker_loss_after_warmup_is_classified_when_pipe_is_readable():
             resident.analyze(Path('unused'), request, threading.Event(), time.monotonic()+10)
     finally:
         resident.close()
+
+
+@pytest.mark.parametrize(('acknowledgement', 'status'), [
+    ({'completed': True}, 'completed'), (None, 'completion_abstained'), ({}, 'completion_abstained'),
+])
+def test_worker_completion_requires_control_acknowledgement(monkeypatch, acknowledgement, status):
+    from types import SimpleNamespace
+    from video_semantic_chapters import artifacts, attestation, runtime
+    from video_semantic_chapters.contracts import AnalysisResult
+
+    recipe = Recipe()
+    request = dict(inputId='fixture', outputRevision='fixture-r1', checksum='a' * 64, durationMs=1000)
+    result = AnalysisResult(**request, configHash=recipe.identity, analyzedFrames=0, elapsedSeconds=0,
+        intervals=[dict(id='unknown', areaType='unknown', startMs=0, endMs=1000, evidenceScore=0)], chapters=[])
+    released_engine = 'fixture-release'
+    calls = []
+
+    def call(action, body):
+        calls.append(action)
+        if action == 'start':
+            return {'request': {**request, 'recipe': recipe.model_dump()}, 'bytes': 1}
+        assert action == 'complete' and body['result'] == result.model_dump(mode='json')
+        return acknowledgement
+
+    monkeypatch.setattr(attestation, 'verify_release', lambda: released_engine)
+    monkeypatch.setattr(runtime, 'ControlClient', lambda *_: SimpleNamespace(call=call, close=lambda: None))
+    monkeypatch.setattr(artifacts, 'ScopedArtifactStore', lambda *_: SimpleNamespace(
+        download=lambda *_: None, write_diagnostics=lambda *_: None))
+    resident = SimpleNamespace(ready=True, analyze=lambda *_: result)
+    assert runtime.run_attempt({'controlUrl': 'https://fixture.example', 'leaseToken': 'fixture-lease',
+        'attemptId': 'fixture-attempt', 'configHash': recipe.identity, 'engineHash': released_engine,
+        'engineVersion': '0.2.0'}, {recipe.identity: resident}) == {'status': status}
+    assert calls == ['start', 'complete']

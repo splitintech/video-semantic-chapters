@@ -138,8 +138,10 @@ def run_attempt(envelope: dict, model_cache: dict | None = None):
             ):
                 raise AnalysisError("worker_result_mismatch")
             artifacts.write_diagnostics({**result.executionMetrics, **metrics, "analyzedFrames": result.analyzedFrames})
-            client.call("complete", {**body, "result": result.model_dump(mode="json")})
-            return {"status": "completed"}
+            acknowledgement = client.call("complete", {**body, "result": result.model_dump(mode="json")})
+            # The control plane may close a stale or cancelled attempt with a null response.
+            accepted = isinstance(acknowledgement, dict) and acknowledgement.get("completed") is True
+            return {"status": "completed" if accepted else "completion_abstained"}
     except Exception as error:
         done.set()
         for resident in cache.values():

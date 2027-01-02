@@ -95,7 +95,7 @@ def main():
             print(json.dumps({"selected": select_recipe(read(args.reports))}, indent=2))
     elif args.command == "worker":
         from .runtime import run_attempt
-        run_attempt(json.loads(os.environ["CHAPTER_ATTEMPT"]))
+        print(json.dumps(run_attempt(json.loads(os.environ["CHAPTER_ATTEMPT"]))))
     elif args.command == "dispatch":
         from .runtime import ControlClient, HttpJobStore, dispatch_once
         from .providers import provider
